@@ -18,14 +18,13 @@ def read(name):
 
 
 def h1_ok(text):
-    """Exactly one h1 per language view (bilingual pages keep two views)."""
-    marker = re.search(r'<(?:div|section) class="lang-en">', text)
-    if marker is None:
-        return text.count("<h1") == 1
-    return (
-        text[: marker.start()].count("<h1") == 1
-        and text[marker.start() :].count("<h1") == 1
-    )
+    """Exactly one h1 per document; each language is its own document."""
+    return text.count("<h1") == 1
+
+
+def read_en(name):
+    """The generated English page that belongs to a Persian root page."""
+    return read("en/" + name)
 
 
 def ld_blocks(text):
@@ -41,7 +40,7 @@ def ld_blocks(text):
 pages = [f for f in sorted(os.listdir(S)) if f.endswith(".html")]
 for name in pages:
     t = read(name)
-    check(h1_ok(t), "%s: one h1 per language view (%d total)" % (name, t.count("<h1")))
+    check(h1_ok(t), "%s: exactly one h1 (%d total)" % (name, t.count("<h1")))
     check("پروۚه" not in t, "%s: no broken glyph" % name)
     nav_blk = re.search(r'<div class="nav-menu-panel"[^>]*>(.*?)</div>', t, re.S)
     check(
@@ -60,38 +59,51 @@ for name in pages:
     print("PASS %s: JSON-LD parsed" % name)
 
 pr = read("projects.html")
+pr_en = read_en("projects.html")
 check(pr.count("پنج‌ایجنتی") == 0, "projects: no پنج‌ایجنتی")
 check("۲ پلتفرم" not in pr, "projects: no ۲ پلتفرم")
 check("لینک‌های قابل بررسی" not in pr, "projects: no checkable-links claim (fa)")
-check("checkable links" not in pr, "projects: no checkable-links claim (en)")
+check("checkable links" not in pr_en, "projects: no checkable-links claim (en)")
 check("پروجه" not in pr, "projects: breadcrumb fixed")
 check(pr.count("۵ ایجنتی") == 0, "projects: no ۵ ایجنتی jargon")
 check("ربات‌های کمکی" in pr, "projects: plain-language assistants (fa)")
-check("software assistants" in pr, "projects: plain-language assistants (en)")
-check(pr.count('href="/demos/karabi/"') == 2, "projects: 2 Karabi demo links")
-check(pr.count('href="/demos/ravanyar/"') == 2, "projects: 2 Ravan Yar demo links")
+check("software assistants" in pr_en, "projects: plain-language assistants (en)")
+check(
+    pr.count('href="/demos/karabi/"') == 1
+    and pr_en.count('href="/demos/karabi/"') == 1,
+    "projects: Karabi demo linked once per language",
+)
+check(
+    pr.count('href="/demos/ravanyar/"') == 1
+    and pr_en.count('href="/demos/ravanyar/"') == 1,
+    "projects: Ravan Yar demo linked once per language",
+)
 
 ix = read("index.html")
+ix_en = read_en("index.html")
 check(
     "محصولات و سامانه‌های توسعه‌یافته: ماتن · روان‌یار · کرابی" in ix,
     "index: products named (fa)",
 )
 check(
-    "Products and systems built: MATEN · Ravan Yar · Karabi" in ix,
+    "Products and systems built: MATEN · Ravan Yar · Karabi" in ix_en,
     "index: products named (en)",
 )
 check("آمادهٔ انتشار" in ix, "index: Ravan Yar release-ready (fa)")
-check("ready for release" in ix, "index: Ravan Yar release-ready (en)")
+check("ready for release" in ix_en, "index: Ravan Yar release-ready (en)")
 check("در حال توسعه" not in ix, "index: old in-development chip gone (fa)")
-check("in development" not in ix, "index: old in-development chip gone (en)")
+check("in development" not in ix_en, "index: old in-development chip gone (en)")
 
 sv = read("services.html")
+sv_en = read_en("services.html")
 check(sv.count("شش حوزهٔ مشخص") == 1, "services: six areas hero (fa)")
 check(sv.count("شش <em>حوزه</em>") == 1, "services: six areas title (fa)")
-check(sv.count("Six defined areas") == 1, "services: six areas hero (en)")
-check(sv.count("Six <em>areas</em>") == 1, "services: six areas title (en)")
+check(sv_en.count("Six defined areas") == 1, "services: six areas hero (en)")
+check(sv_en.count("Six <em>areas</em>") == 1, "services: six areas title (en)")
 fa_sec = sv[sv.find('<section id="services">') : sv.find('<section id="modes">')]
-en_sec = sv[sv.find('<section id="en-services">') : sv.find('<section id="en-modes">')]
+en_sec = sv_en[
+    sv_en.find('<section id="en-services">') : sv_en.find('<section id="en-modes">')
+]
 check(
     fa_sec.count('class="case-card"') == 6,
     "services: 6 cards (fa) got %d" % fa_sec.count('class="case-card"'),
@@ -113,10 +125,15 @@ ren = read("resume/en/index.html")
 
 # --- audit 2026-11-15: Ravan Yar status unified, unaudited security claims gone
 check(
-    "CSRF" not in pr and "HttpOnly" not in pr, "projects: no unaudited security claims"
+    "CSRF" not in pr and "HttpOnly" not in pr,
+    "projects: no unaudited security claims (fa)",
 )
 check(
-    "محدودیت نرخ" not in pr and "rate limiting" not in pr,
+    "CSRF" not in pr_en and "HttpOnly" not in pr_en,
+    "projects: no unaudited security claims (en)",
+)
+check(
+    "محدودیت نرخ" not in pr and "rate limiting" not in pr_en,
     "projects: no rate-limit claim",
 )
 check(
@@ -124,7 +141,7 @@ check(
     "projects: Ravan Yar 2.0 release-ready (fa)",
 )
 check(
-    pr.count("Version 2.0 is ready for release") == 1,
+    pr_en.count("Version 2.0 is ready for release") == 1,
     "projects: Ravan Yar 2.0 release-ready (en)",
 )
 check(
@@ -132,7 +149,7 @@ check(
     "projects: public build not released (fa)",
 )
 check(
-    pr.count("public build has not been published yet") == 1,
+    pr_en.count("public build has not been published yet") == 1,
     "projects: public build not released (en)",
 )
 check(
@@ -140,7 +157,7 @@ check(
     "projects: demos labelled sample data (fa)",
 )
 check(
-    "Open the demo (sample data)" in pr and "demo with sample data" in pr,
+    "Open the demo (sample data)" in pr_en and "demo with sample data" in pr_en,
     "projects: demos labelled sample data (en)",
 )
 check(
@@ -158,28 +175,30 @@ check("Ravan Yar — improving" in ren, "resume en: Ravan Yar named")
 check("روایت روزنامه انصاف نیوز" not in pr, "projects: old Ensaf summary gone (fa)")
 check("روایت روزنامه انصاف نیوز" not in rfa, "resume fa: old Ensaf summary gone")
 check(
-    "Ensaf News feature (narrative)" not in pr, "projects: old Ensaf summary gone (en)"
+    "Ensaf News feature (narrative)" not in pr_en,
+    "projects: old Ensaf summary gone (en)",
 )
 check("Ensaf News feature (narrative)" not in ren, "resume en: old Ensaf summary gone")
 check("تحلیل مسئله عاملیت اجتماعی" not in pr, "projects: old Ensaf topic gone (fa)")
 check("تحلیل مسئله عاملیت اجتماعی" not in rfa, "resume fa: old Ensaf topic gone")
 check(
-    "An analysis of social agency with historical examples" not in pr,
+    "An analysis of social agency with historical examples" not in pr_en,
     "projects: old Ensaf topic gone (en)",
 )
 check("مسئله عاملیت، روایتی مه‌آلود از مغول" in pr, "projects: Ensaf title unified (fa)")
 check(
-    "The Problem of Agency: A Hazy Narrative of the Mongols" in pr,
+    "The Problem of Agency: A Hazy Narrative of the Mongols" in pr_en,
     "projects: Ensaf title unified (en)",
 )
 
 # --- audit 2026-11-15: no false direct-link claim, founder wording, typos
 check("همه با لینک مستقیم" not in pr, "projects: no 'all direct links' claim (fa)")
 check(
-    "direct, verifiable links" not in pr, "projects: no 'all direct links' claim (en)"
+    "direct, verifiable links" not in pr_en,
+    "projects: no 'all direct links' claim (en)",
 )
 check("مؤسس و مدیرعامل" not in pr, "projects: founder wording aligned (fa)")
-check("Founder &amp; CEO" not in pr, "projects: founder wording aligned (en)")
+check("Founder &amp; CEO" not in pr_en, "projects: founder wording aligned (en)")
 check(
     "تفویض" not in pr and "تفویض" not in rfa,
     "projects/resume: Tafrihat typo fixed (fa)",
@@ -196,9 +215,9 @@ REPLY_EN = "A reply at the first working opportunity — Telegram is the fastest
 for name in ("about.html", "services.html", "projects.html"):
     body = read(name)
     check(body.count(REPLY_FA) == 1, "%s: unified reply line (fa)" % name)
-    check(body.count(REPLY_EN) == 1, "%s: unified reply line (en)" % name)
+    check(read_en(name).count(REPLY_EN) == 1, "%s: unified reply line (en)" % name)
 check(
-    "چند روز کاری" not in sv and "business day" not in sv,
+    "چند روز کاری" not in sv and "business day" not in sv_en,
     "services: no stray reply wording",
 )
 ct_early = read("contact.html")
@@ -275,38 +294,40 @@ for name in (
     check('name="keywords"' not in read(name), "%s: no meta keywords" % name)
 
 ct = read("contact.html")
+ct_en = read_en("contact.html")
 check("تلگرام صاحب سایت" not in ct, "contact: privacy no Telegram (fa)")
-check("email and Telegram" not in ct, "contact: privacy no Telegram (en)")
+check("email and Telegram" not in ct_en, "contact: privacy no Telegram (en)")
 check(
     ct.count('href="mailto:contact@sadeghvahidi.ir"') >= 2,
     "contact: real mailto fallbacks",
 )
 check("<option>طراحی سایت</option>" in ct, "contact: web design option (fa)")
-check("<option>Web design</option>" in ct, "contact: web design option (en)")
+check("<option>Web design</option>" in ct_en, "contact: web design option (en)")
 
 wk = read("works.html")
+wk_en = read_en("works.html")
 check("آثار و شواهد" in wk, "works: page title present (fa)")
 check(
-    "Works &amp; evidence" in wk or "Works & evidence" in wk,
+    "Works &amp; evidence" in wk_en or "Works & evidence" in wk_en,
     "works: page title present (en)",
 )
 check(
-    wk.count('href="works.html"') == 4 and wk.count('href="/works.html"') == 2,
-    "works: 4 relative + 2 menu self links",
+    wk.count('href="works.html"') == 1 and wk.count('href="/works.html"') == 1,
+    "works: nav + footer self links",
 )
 check('href="https://ensafnews.com/647785/"' in wk, "works: Ensaf article linked")
 check('href="/demos/ravanyar/"' in wk, "works: Ravan Yar demo linked")
 check('href="/demos/karabi/"' in wk, "works: Karabi demo linked")
 check("نسخهٔ ۲٫۰ آمادهٔ انتشار است" in wk, "works: Ravan Yar 2.0 status (fa)")
-check("version 2.0 is ready for release" in wk, "works: Ravan Yar 2.0 status (en)")
+check("version 2.0 is ready for release" in wk_en, "works: Ravan Yar 2.0 status (en)")
 check("۴۳ اثر" in wk, "works: archive count reference (fa)")
-check("43 works" in wk, "works: archive count reference (en)")
+check("43 works" in wk_en, "works: archive count reference (en)")
 check(
     "آنچه مدرک ندارد، اینجا نیست" not in wk,
     "works: absolute no-evidence claim removed (fa)",
 )
 check(
-    "Anything without evidence is not listed here" not in wk,
+    "Anything without evidence is not listed here" not in wk_en,
     "works: absolute no-evidence claim removed (en)",
 )
 check(
@@ -316,21 +337,22 @@ check(
 )
 check(
     "each entry either carries a public link or is referenced on the projects page"
-    in wk,
+    in wk_en,
     "works: inclusion rule matches note (en)",
 )
 check(
     wk.count('href="index.html"') == 0,
     "works: home links use / not index.html",
 )
-check(h1_ok(wk), "works: one h1 per language view (%d total)" % wk.count("<h1"))
+check(h1_ok(wk), "works: exactly one h1 (%d total)" % wk.count("<h1"))
 check(
-    wk.count('src="assets/maten-console.webp"') == 2,
-    "works: MATEN console image in both locales",
+    wk.count('src="assets/maten-console.webp"') == 1
+    and wk_en.count('src="/assets/maten-console.webp"') == 1,
+    "works: MATEN console image in both languages",
 )
 check(
     wk.count("نام داخلی محصول و شناسه‌های مشتری برای حفظ محرمانگی محو شده‌اند.") == 1
-    and wk.count("customer identifiers are masked for confidentiality") == 1,
+    and wk_en.count("customer identifiers are masked for confidentiality") == 1,
     "works: console redaction disclosed in both captions",
 )
 _console = os.path.join(S, "assets", "maten-console.webp")
@@ -344,13 +366,28 @@ for name in pages:
     t = read(name)
     nav = re.search(r'<div class="nav-menu-panel"[^>]*>(.*?)</div>', t, re.S)
     check(
-        nav is not None and nav.group(1).count("works.html") == 2,
-        "%s: works link in the menu for both languages" % name,
+        nav is not None
+        and nav.group(1).count('href="works.html"')
+        + nav.group(1).count('href="/works.html"')
+        == 1,
+        "%s: works link in the menu" % name,
+    )
+for name in sorted(os.listdir(os.path.join(S, "en"))):
+    if not name.endswith(".html"):
+        continue
+    t = read("en/" + name)
+    nav = re.search(r'<div class="nav-menu-panel"[^>]*>(.*?)</div>', t, re.S)
+    check(
+        nav is not None and nav.group(1).count('href="/en/works.html"') == 1,
+        "en/%s: works link in the menu" % name,
     )
 
 ga = read("gallery.html")
 check("noindex" not in ga, "gallery: indexable")
-check(ga.count('href="gallery.html"') == 4, "gallery: footer self link in both locales")
+check(
+    ga.count('href="gallery.html"') == 1 and ga.count('href="/gallery.html"') == 1,
+    "gallery: nav + footer self links",
+)
 check("data-gallery" in ga, "gallery: grid container present")
 for _n in (
     "index.html",
@@ -396,50 +433,27 @@ check(
 )
 check(
     set(lastmods)
-    <= {"2026-11-15", "2026-11-22", "2026-11-25", "2026-11-27", "2026-11-28"}
+    <= {
+        "2026-11-15",
+        "2026-11-22",
+        "2026-11-25",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-12-01",
+    }
     and min(lastmods) >= "2026-11-15",
     "sitemap: lastmod values current, not stale (got %s)" % sorted(set(lastmods)),
 )
-_latest = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-25</lastmod>", sm)
+
+# --- 2026-12-01: the single-language release rewrote every public page except
+# the two live resume editions, which keep the date of their last change. ----
+_edited = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-12-01</lastmod>", sm)
 check(
-    sorted(_latest)
+    sorted(_edited)
     == [
         "https://sadeghvahidi.ir/",
         "https://sadeghvahidi.ir/about.html",
         "https://sadeghvahidi.ir/contact.html",
-        "https://sadeghvahidi.ir/gallery.html",
-        "https://sadeghvahidi.ir/shop.html",
-    ],
-    "sitemap: only the pages edited on 2026-11-25 carry that lastmod (got %s)"
-    % (_latest,),
-)
-_changed = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-22</lastmod>", sm)
-check(
-    sorted(_changed)
-    == [
-        "https://sadeghvahidi.ir/magazine.html",
-        "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html",
-        "https://sadeghvahidi.ir/magazine/content-system-customers.html",
-        "https://sadeghvahidi.ir/projects.html",
-        "https://sadeghvahidi.ir/services.html",
-        "https://sadeghvahidi.ir/works.html",
-    ],
-    "sitemap: only the edited pages carry the 2026-11-22 lastmod (got %s)"
-    % (_changed,),
-)
-
-_new = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-27</lastmod>", sm)
-check(
-    _new == ["https://sadeghvahidi.ir/lead-harvest.html"],
-    "sitemap: only the standalone data page carries the 2026-11-27 lastmod (got %s)"
-    % (_new,),
-)
-
-# --- ISS-13: seven machine-translated editions retired, not deleted. -------
-_retired = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-28</lastmod>", sm)
-check(
-    sorted(_retired)
-    == [
         "https://sadeghvahidi.ir/en/",
         "https://sadeghvahidi.ir/en/about.html",
         "https://sadeghvahidi.ir/en/contact.html",
@@ -450,11 +464,30 @@ check(
         "https://sadeghvahidi.ir/en/services.html",
         "https://sadeghvahidi.ir/en/shop.html",
         "https://sadeghvahidi.ir/en/works.html",
+        "https://sadeghvahidi.ir/gallery.html",
+        "https://sadeghvahidi.ir/lead-harvest.html",
+        "https://sadeghvahidi.ir/magazine.html",
+        "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html",
+        "https://sadeghvahidi.ir/magazine/content-system-customers.html",
+        "https://sadeghvahidi.ir/projects.html",
         "https://sadeghvahidi.ir/resume.html",
+        "https://sadeghvahidi.ir/services.html",
+        "https://sadeghvahidi.ir/shop.html",
+        "https://sadeghvahidi.ir/works.html",
+    ],
+    "sitemap: only the single-language pages carry the 2026-12-01 lastmod (got %s)"
+    % (_edited,),
+)
+
+# --- ISS-13: seven machine-translated editions retired, not deleted. -------
+_retired = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-28</lastmod>", sm)
+check(
+    sorted(_retired)
+    == [
         "https://sadeghvahidi.ir/resume/en/",
         "https://sadeghvahidi.ir/resume/fa/",
     ],
-    "sitemap: only the pages edited on 2026-11-28 carry that lastmod (got %s)"
+    "sitemap: live resume editions keep the 2026-11-28 lastmod (got %s)"
     % (_retired,),
 )
 
@@ -478,7 +511,7 @@ check(
 )
 check(
     _rl.count('href="resume/fa/"') == 2 and _rl.count('href="resume/en/"') == 2,
-    "resume.html: two live editions in both language views",
+    "resume.html: two links per live edition",
 )
 
 # --- ISS-08: the real English pages, generated from the .lang-en blocks ---
@@ -497,7 +530,7 @@ check(
 )
 for _rel, _html in sorted(_generated.items()):
     _disk = read(_rel)
-    check(_disk == _html, "%s: current with its .lang-en source" % _rel)
+    check(_disk == _html, "%s: current with its qa/en_src source" % _rel)
     check(_disk.count("<h1") == 1, "%s: one h1" % _rel)
     check(
         '<html data-default-locale="en" data-lang-locked="en" dir="ltr" lang="en">'
@@ -537,18 +570,21 @@ check(
 
 # ISS-02: contact-list sales moved out of the shop to a standalone page.
 _lh = read("lead-harvest.html")
+_lh_en = read_en("lead-harvest.html")
 _sh = read("shop.html")
+_sh_en = read_en("shop.html")
 check(
-    _lh.count('class="lang-fa"') >= 2 and _lh.count('class="lang-en"') >= 2,
-    "lead-harvest: both languages present",
+    'class="lang-fa"' not in _lh and 'class="lang-en"' not in _lh,
+    "lead-harvest: single-language document",
 )
 check(
     "https://sadeghvahidi.ir/lead-harvest.html" in _lh,
     "lead-harvest: canonical url",
 )
 check(
-    _sh.count('href="lead-harvest.html"') == 2,
-    "shop: standalone data page linked in both languages",
+    _sh.count('href="lead-harvest.html"') == 1
+    and _sh_en.count('href="/en/lead-harvest.html"') == 1,
+    "shop: standalone data page linked once per language",
 )
 check(
     _sh.count('data-product="lead-harvest"') == 0
@@ -556,21 +592,20 @@ check(
     "shop: contact-list product card and buy button removed",
 )
 check(
-    len(re.findall(r'<article class="case-card shop-card" data-product="', _sh)) == 10,
-    "shop: five buyable services in both languages",
+    len(re.findall(r'<article class="case-card shop-card" data-product="', _sh)) == 5
+    and len(re.findall(r'<article class="case-card shop-card" data-product="', _sh_en))
+    == 5,
+    "shop: five buyable services per language",
 )
+check("فقط منبع عمومی" in _lh, "lead-harvest: public-source boundary stated (fa)")
 check(
-    "فقط منبع عمومی" in _lh and "Public sources only" in _lh,
-    "lead-harvest: public-source boundary stated",
+    "Public sources only" in _lh_en,
+    "lead-harvest: public-source boundary stated (en)",
 )
-check(
-    "بدون خرید لیست" in _lh and "No purchased lists" in _lh,
-    "lead-harvest: purchased lists refused",
-)
-check(
-    "بررسی پیش از شروع" in _lh and "Review before work" in _lh,
-    "lead-harvest: pre-project compliance review stated",
-)
+check("بدون خرید لیست" in _lh, "lead-harvest: purchased lists refused (fa)")
+check("No purchased lists" in _lh_en, "lead-harvest: purchased lists refused (en)")
+check("بررسی پیش از شروع" in _lh, "lead-harvest: pre-project review stated (fa)")
+check("Review before work" in _lh_en, "lead-harvest: pre-project review stated (en)")
 
 _fa = read("resume/fa/index.html")
 check(
@@ -620,8 +655,13 @@ check(
     "magazine: ItemList carries both articles in date order",
 )
 check(
-    mg.count('class="mag-card"') == 4,
-    "magazine: 2 cards per locale (got %d)" % mg.count('class="mag-card"'),
+    mg.count('class="mag-card"') == 2
+    and read_en("magazine.html").count('class="mag-card"') == 2,
+    "magazine: 2 cards per language (got %d fa / %d en)"
+    % (
+        mg.count('class="mag-card"'),
+        read_en("magazine.html").count('class="mag-card"'),
+    ),
 )
 
 art_path = os.path.join(S, "magazine", "content-system-customers.html")
@@ -757,12 +797,12 @@ if os.path.exists(ENS):
     check(".article .note{" in read("assets/style.css"), "style: article note styled")
     # the shared chrome must be absolute and complete on a nested page
     check(
-        ens.count('href="/works.html"') == 4,
-        "ensaf essay: works link x2 per block (menu + footer)",
+        ens.count('href="/works.html"') == 2,
+        "ensaf essay: works link in menu + footer",
     )
     check(
         ens.count('href="gallery.html"') == 0
-        and ens.count('href="/gallery.html"') == 4,
+        and ens.count('href="/gallery.html"') == 2,
         "ensaf essay: gallery link absolute (menu + footer)",
     )
     check(
@@ -809,7 +849,7 @@ check(
     "about fa: Ecell production-only wording",
 )
 check(
-    "quality control, and content production coordination" in read("about.html"),
+    "quality control, and content production coordination" in read_en("about.html"),
     "about en: Ecell production-only wording",
 )
 
@@ -845,34 +885,41 @@ check(
     "index: selection criteria note (fa)",
 )
 check(
-    "Four selected pieces for range of field" in ix,
+    "Four selected pieces for range of field" in ix_en,
     "index: selection criteria note (en)",
 )
 check("سبزوار (کرابی)" in ix, "index: Karabi tied to Sabzevar (fa)")
 check("سبزوار (کرابی)" in pr, "projects: Karabi tied to Sabzevar (fa)")
-check("(Karabi)" in pr, "projects: Karabi tied to Sabzevar (en)")
+check("(Karabi)" in pr_en, "projects: Karabi tied to Sabzevar (en)")
 check("پنل مدیریت امن" not in ix, "index: no unaudited 'secure panel' claim (fa)")
-check("secure admin panel" not in ix, "index: no unaudited 'secure panel' claim (en)")
+check(
+    "secure admin panel" not in ix_en, "index: no unaudited 'secure panel' claim (en)"
+)
 check("شش نمونه‌کار <em>منتخب</em>" in pr, "projects: selected-case heading (fa)")
 check(
-    "Six <em>selected</em> case studies" in pr, "projects: selected-case heading (en)"
+    "Six <em>selected</em> case studies" in pr_en,
+    "projects: selected-case heading (en)",
 )
 check("۲۲۴ مهارت ثبت‌شده" in pr, "projects: registry skills (fa)")
-check("224 registered skills" in pr, "projects: registry skills (en)")
-check("2 base platforms" not in pr, "projects: MATEN EN parity")
+check("224 registered skills" in pr_en, "projects: registry skills (en)")
+check(
+    "2 base platforms" not in pr and "2 base platforms" not in pr_en,
+    "projects: MATEN EN parity",
+)
 check(
     "نمونهٔ عمومی این سامانه منتشر نشده است." in pr,
     "projects: MATEN no public release (fa)",
 )
 check(
-    "This system has no public release." in pr, "projects: MATEN no public release (en)"
+    "This system has no public release." in pr_en,
+    "projects: MATEN no public release (en)",
 )
 check(
     "بدون وابستگی به APIهای تجاری شخص ثالث" in pr,
     "projects: Ravan dependency wording (fa)",
 )
 check(
-    "does not depend on third-party commercial APIs" in pr,
+    "does not depend on third-party commercial APIs" in pr_en,
     "projects: Ravan dependency wording (en)",
 )
 check(
@@ -880,18 +927,21 @@ check(
     "projects: Ravan linked to resume initiative (fa)",
 )
 check(
-    "ronix.ir</a>" not in pr and "poolaki.app</a>" not in pr,
+    "ronix.ir</a>" not in pr
+    and "poolaki.app</a>" not in pr
+    and "ronix.ir</a>" not in pr_en
+    and "poolaki.app</a>" not in pr_en,
     "projects: no brand homepage links",
 )
-check("Tafviz" not in pr, "projects: Tafrihat typo fixed (en)")
-check("Jen-zedegi" not in pr, "projects: Jenzadegi transliteration fixed (en)")
+check("Tafviz" not in pr_en, "projects: Tafrihat typo fixed (en)")
+check("Jen-zedegi" not in pr_en, "projects: Jenzadegi transliteration fixed (en)")
 check(
     "difference-between-tig-and-mma-welding-machine" in pr,
     "projects: direct Ronix article link",
 )
 check(
-    pr.count("poolaki.app/blog/") == 4,
-    "projects: two direct Poolaki article links per locale",
+    pr.count("poolaki.app/blog/") == 2 and pr_en.count("poolaki.app/blog/") == 2,
+    "projects: two direct Poolaki article links per language",
 )
 check(
     "۳ تا ۶ ماه، یا همراهی ماهانه" in sv,
@@ -902,29 +952,30 @@ check(
     "services: systems service two levels (fa)",
 )
 check(
-    "Two levels: consulting and system design" in sv,
+    "Two levels: consulting and system design" in sv_en,
     "services: systems service two levels (en)",
 )
 check(
-    "پنل اجرای dev" not in sv and "dev execution panel" not in sv,
+    "پنل اجرای dev" not in sv and "dev execution panel" not in sv_en,
     "services: dev panel renamed",
 )
 check(
-    "داشبورد مدیریت و پیگیری توسعه" in sv and "development tracking dashboard" in sv,
+    "داشبورد مدیریت و پیگیری توسعه" in sv and "development tracking dashboard" in sv_en,
     "services: new development dashboard label",
 )
 check("پژوهش ثانویه، تحلیل رقبا" in sv, "services: research methods (fa)")
 check(
-    "secondary research, competitor analysis" in sv, "services: research methods (en)"
+    "secondary research, competitor analysis" in sv_en,
+    "services: research methods (en)",
 )
 check("تعداد صفحه‌ها، نسخهٔ فارسی/انگلیسی" in sv, "services: web scope options (fa)")
-check("page count, Farsi/English versions" in sv, "services: web scope options (en)")
-# --- 2026-11-22 SEO/GEO: Service + FAQPage schema, visible FAQ in both locales
+check("page count, Farsi/English versions" in sv_en, "services: web scope options (en)")
+# --- 2026-11-22 SEO/GEO: Service + FAQPage schema, one language per document
 _sv_ld = ld_blocks(sv)
 check(
-    [d.get("@type") for d in _sv_ld]
-    == ["BreadcrumbList", "Service", "FAQPage", "FAQPage"],
-    "services: JSON-LD blocks in order (got %s)" % [d.get("@type") for d in _sv_ld],
+    [d.get("@type") for d in _sv_ld] == ["BreadcrumbList", "Service", "FAQPage"],
+    "services: Persian JSON-LD blocks in order (got %s)"
+    % [d.get("@type") for d in _sv_ld],
 )
 _service = next((d for d in _sv_ld if d.get("@type") == "Service"), {})
 check(
@@ -938,44 +989,87 @@ check(
 )
 _faqs = [d for d in _sv_ld if d.get("@type") == "FAQPage"]
 check(
-    [d.get("inLanguage") for d in _faqs] == ["fa-IR", "en"],
-    "services: FAQPage per locale",
+    [d.get("inLanguage") for d in _faqs] == ["fa-IR"],
+    "services: Persian FAQ schema only",
 )
 check(
     all(len(d.get("mainEntity", [])) == 4 for d in _faqs),
-    "services: 4 questions per locale in schema",
+    "services: 4 Persian questions in schema",
 )
 _summ = re.findall(r'<details class="faq-item"[^>]*><summary>(.*?)</summary>', sv, re.S)
 _schema_q = [q["name"] for d in _faqs for q in d["mainEntity"]]
-check(len(_summ) == 8, "services: 8 visible FAQ summaries (got %d)" % len(_summ))
+check(
+    len(_summ) == 4, "services: 4 visible Persian FAQ summaries (got %d)" % len(_summ)
+)
 check(_summ == _schema_q, "services: visible FAQ questions match the schema")
 check(
     all(q["acceptedAnswer"]["text"] in sv for d in _faqs for q in d["mainEntity"]),
     "services: FAQ answers are visible, not schema-only",
 )
+check('<section id="faq">' in sv, "services: Persian FAQ section")
+_sv_en_ld = ld_blocks(sv_en)
+_en_faqs = [d for d in _sv_en_ld if d.get("@type") == "FAQPage"]
 check(
-    '<section id="faq">' in sv and '<section id="en-faq">' in sv,
-    "services: FAQ section in both locales",
+    [d.get("inLanguage") for d in _en_faqs] == ["en"],
+    "services en: English FAQ schema only",
 )
+check(
+    any(
+        d.get("@type") == "Service"
+        and d.get("url") == "https://sadeghvahidi.ir/en/services.html"
+        for d in _sv_en_ld
+    ),
+    "services en: Service schema localized",
+)
+_summ_en = re.findall(
+    r'<details class="faq-item"[^>]*><summary>(.*?)</summary>', sv_en, re.S
+)
+check(
+    len(_summ_en) == 4,
+    "services en: 4 visible English FAQ summaries (got %d)" % len(_summ_en),
+)
+check(
+    _summ_en == [q["name"] for d in _en_faqs for q in d["mainEntity"]],
+    "services en: visible FAQ questions match the schema",
+)
+check(
+    all(
+        q["acceptedAnswer"]["text"] in sv_en for d in _en_faqs for q in d["mainEntity"]
+    ),
+    "services en: FAQ answers are visible, not schema-only",
+)
+check('<section id="en-faq">' in sv_en, "services en: English FAQ section")
 check(".faq-item>summary" in read("assets/style.css"), "style: FAQ accordion styled")
 
+ab_en = read_en("about.html")
 check("مسیر حرفه‌ای <em>منتخب</em>" in ab, "about: selected career heading (fa)")
 check("باور من به سیستم‌سازی" in ab, "about: quote labelled as personal view (fa)")
-check("My belief about systems" in ab, "about: quote labelled as personal view (en)")
+check("My belief about systems" in ab_en, "about: quote labelled as personal view (en)")
 check(
     "همکاری حرفه‌ای با بیش از ۷ سازمان و برند" in ab,
     "about: 7+ collaboration wording (fa)",
 )
-check("Founder & CEO" not in ab and "founder & CEO" not in ab, "about: no CEO title")
+check(
+    "Founder & CEO" not in ab
+    and "founder & CEO" not in ab
+    and "Founder & CEO" not in ab_en
+    and "founder & CEO" not in ab_en,
+    "about: no CEO title",
+)
 check("Formspree" in ct, "contact: form service named")
 check("بودجه تقریبی (تومان، اختیاری)" in ct, "contact: budget unit (fa)")
-check("Approximate budget (USD or EUR, optional)" in ct, "contact: budget unit (en)")
+check(
+    "Approximate budget (USD or EUR, optional)" in ct_en,
+    "contact: budget unit (en)",
+)
 ct_plain = ct.replace("&nbsp;", " ")
+ct_en_plain = ct_en.replace("&nbsp;", " ")
 check(
     "شمارهٔ اصلی" in ct_plain and "شمارهٔ دوم" in ct_plain, "contact: phone labels (fa)"
 )
 check(
-    "— primary" in ct_plain and "— secondary" in ct_plain, "contact: phone labels (en)"
+    "— primary" in ct_en_plain and "— secondary" in ct_en_plain,
+    "contact: phone labels (en)",
 )
 check("همه با لینک مستقیم" not in rfa, "resume fa: no direct-link claim")
 check("all with direct, verifiable links" not in ren, "resume en: no direct-link claim")

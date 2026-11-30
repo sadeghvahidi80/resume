@@ -1203,14 +1203,6 @@ html[lang="zh"] #languageSwitcher,html[lang="zh"] #languageSwitcher *{font-famil
 body.is-en .resume-language[data-resume-locale]:not(.is-active){display:none!important}
 body.is-en .resume-language[data-resume-locale].is-active{display:block!important}
 
-/* ===================== NASTALIQ DISPLAY FACE ===================== */
-/* Nastaliq reserved for the NAME heading ONLY (.nas-keep = first «صادق وحیدی» h1 on the fa resume,
-   per user directive 2026-11-10). All other headings (sec-title, contact-h, other heroes) stay
-   Vazirmatn via the base rules above. Noto Nastaliq Urdu needs ~2x line-height and ~15% smaller sizes than Naskh. */
-html[lang="fa"] .nas-keep{font-family:'IranNastaliq','Vazirmatn',Tahoma,sans-serif;font-weight:400;letter-spacing:normal}
-html[lang="fa"] .nas-keep.hero-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:2.05}
-@media(max-width:480px){
-  html[lang="fa"] .nas-keep.hero-h1{font-size:clamp(2rem,9vw,2.5rem);line-height:2.1}
 }
 
 /* ===================== TASK 10: THREE-TIER RESUME (fa/en) ===================== */

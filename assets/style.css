@@ -37,8 +37,6 @@ nav.scrolled{background:rgba(9,9,9,.97);backdrop-filter:blur(16px)}
 .nav-links a:hover{color:var(--gold)}
 .nav-logo .wordmark{text-decoration:none;white-space:nowrap;color:var(--gold)}
 .nav-logo .wordmark span{font-size:1.05rem;font-weight:500;letter-spacing:.02em;color:var(--gold)}
-.nav-logo .wordmark .lang-fa{letter-spacing:0}
-.nav-logo .wordmark .lang-en{letter-spacing:.09em;font-size:1rem}
 .nav-soon{opacity:.4;cursor:not-allowed;pointer-events:none}
 
 .nav-burger{display:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:10px;background:none;border:0;border-radius:0;box-shadow:none;color:inherit;-webkit-appearance:none;appearance:none}
@@ -84,6 +82,8 @@ section{padding:7rem 3rem;position:relative;z-index:1}
 .hero-eye::before{content:'';display:inline-block;width:36px;height:1px;background:var(--gold);opacity:.6}
 
 .hero-h1{font-size:clamp(2.6rem,7vw,5.5rem);font-weight:300;line-height:1.06;letter-spacing:-.02em;margin-bottom:1rem}
+/* Persian glyphs need more leading than the Latin stack; 1.06 clips the descenders of ق/ی. */
+html[lang="fa"] .hero-h1{line-height:1.35}
 
 .hero-h1 em{font-style:normal;color:var(--gold)}
 
@@ -672,13 +672,13 @@ a:focus-visible,button:focus-visible{
 /* ========== Publish polish ========== */
 .nav-logo a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
 .nav-logo a:hover img{opacity:.9}
-#langToggle,.lang-switch{
+.lang-switch{
   background:transparent;border:1px solid var(--gold-border);color:var(--gold);
   padding:.4rem .9rem;font-size:.75rem;cursor:pointer;border-radius:var(--r-sm);
   letter-spacing:.12em;font-family:var(--font);transition:all var(--t);flex-shrink:0;
   display:inline-block;text-decoration:none;text-align:center
 }
-#langToggle:hover,.lang-switch:hover{background:var(--gold-dim);border-color:var(--gold)}
+.lang-switch:hover{background:var(--gold-dim);border-color:var(--gold)}
 .nav-links a.active,.nav-mobile a.active{color:var(--gold)}
 .ccta{
   display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
@@ -735,19 +735,9 @@ html[lang="fa"] .card-post .meta {
 }
 html[lang="en"] body{direction:ltr;text-align:left}
 html[lang="en"] .about-grid{direction:ltr}
-.lang-en{display:none}
-html[lang="en"] .lang-fa{display:none}
-html[lang="en"] .lang-en{display:block}
-/* Footer links: make the active-language span layout-transparent so the
-   .ft-links flex gap separates the links themselves. Proven defect (2026-11-13):
-   inter-link gap measured 0px at 1200/820/390/360 — the <a> tags sit adjacent
-   inside the inline span, so they visually merged. Scoped to the ACTIVE lang
-   span only, so the inactive span keeps display:none. */
-html[lang="fa"] .ft-links > span.lang-fa,
-html[lang="en"] .ft-links > span.lang-en{display:contents}
 @media(max-width:768px){
   .site-footer{padding:1.4rem 1.4rem;flex-direction:column;text-align:center}
-  #langToggle,.lang-switch{padding:.35rem .7rem}
+  .lang-switch{padding:.35rem .7rem}
   /* Signature: centre it with the rest of the mobile footer column
      (as a RTL block box it previously hugged the start edge off-centre). */
   .site-footer .signature-img{margin-inline:auto}
@@ -843,11 +833,6 @@ html[lang="en"] .hero-name-row{justify-content:flex-start}
 /* Author display:grid outranks the UA rule that hides closed <details>
    content, so restore the closed state explicitly. */
 .nav-menu:not([open])>.nav-menu-panel{display:none}
-.nav-menu-panel>span{min-width:0}
-html[lang="fa"] .nav-menu-panel>.lang-fa,
-html[lang="en"] .nav-menu-panel>.lang-en{display:contents}
-html[lang="fa"] .nav-menu-panel>.lang-en,
-html[lang="en"] .nav-menu-panel>.lang-fa{display:none}
 .nav-menu-panel a{
   display:flex;align-items:center;min-height:44px;padding:.5rem .7rem;
   border-radius:var(--r-sm);color:var(--pale);text-decoration:none;
@@ -901,14 +886,6 @@ html[lang="fa"] .nav-menu-panel a{letter-spacing:0}
 
 html[lang="fa"] .hero-name-row{flex-direction:row-reverse}
 
-/* ===================== NASTALIQ DISPLAY FACE ===================== */
-/* Nastaliq reserved for the NAME heading ONLY (.nas-keep = first «صادق وحیدی» h1 on fa pages,
-   per user directive 2026-11-10). All other headings (sec-title, contact-h, other heroes) stay
-   Vazirmatn via the base rules above. Noto Nastaliq Urdu needs ~2x line-height and ~15% smaller sizes than Naskh. */
-html[lang="fa"] .nas-keep{font-family:'IranNastaliq','Vazirmatn',Tahoma,sans-serif;font-weight:400;letter-spacing:normal}
-html[lang="fa"] .nas-keep.hero-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:2.05}
-@media(max-width:480px){
-  html[lang="fa"] .nas-keep.hero-h1{font-size:clamp(2rem,9vw,2.5rem);line-height:2.1}
 }
 
 /* Task 6: contact form */
@@ -1032,7 +1009,7 @@ html[lang="fa"] .nas-keep.hero-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:2
 .nav-burger[aria-expanded="true"] span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
 .nav-burger[aria-expanded="true"] span:nth-child(2){transform:translate(-50%,-50%) rotate(-45deg)}
 /* Keyboard focus must stay visible on the navy surface. */
-.nav-links a:focus-visible,.nav-mobile a:focus-visible,.nav-burger:focus-visible,#langToggle:focus-visible,.lang-switch:focus-visible,.language-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:var(--r-sm)}
+.nav-links a:focus-visible,.nav-mobile a:focus-visible,.nav-burger:focus-visible,.lang-switch:focus-visible,.language-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:var(--r-sm)}
 @media (prefers-reduced-motion:reduce){
   .nav-burger span,.nav-mobile a,.nav-links a{transition:none!important}
 }
