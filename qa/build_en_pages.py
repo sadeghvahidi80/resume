@@ -23,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+EN_SRC = os.path.join(HERE, "en_src")
 
 # source page, output page, Persian path, English path
 PAGES = [
@@ -115,46 +116,130 @@ def rewrite(html):
     return html
 
 
-def build_nav(src, en_path, fa_path):
-    nav = src[src.find("<nav") : src.find("</nav>") + 6]
-    nav = re.sub(
-        r'<span class="lang-fa"><a href="/".*?</span>\n?', "", nav, count=1, flags=re.S
+NAV_ITEMS = [
+    ("/en/", "Home"),
+    ("/en/about.html", "About"),
+    ("/en/projects.html", "Projects"),
+    ("/en/works.html", "Works"),
+    ("/en/services.html", "Services"),
+    ("/en/shop.html", "Shop"),
+    ("/en/magazine.html", "Magazine"),
+    ("/en/gallery.html", "Gallery"),
+    ("/en/contact.html", "Contact"),
+    ("/resume/en/", "Resume"),
+]
+
+
+def read_en_block(source):
+    """English body for a page: qa/en_src first, old .lang-en block second."""
+    path = os.path.join(EN_SRC, source)
+    if os.path.exists(path):
+        with io.open(path, encoding="utf-8") as fh:
+            body = fh.read()
+    else:
+        src = read(source)
+        start, end = wrapper_span(src)
+        body = src[start:end]
+    marker = '<div class="lang-en">'
+    if body.startswith(marker):
+        body = body[len(marker) :]
+    return body
+
+
+def build_nav(en_path, fa_path):
+    """English-only navigation, independent of the Persian source markup."""
+    links = []
+    for href, label in NAV_ITEMS:
+        current = ' aria-current="page"' if href == en_path else ""
+        links.append('<a href="%s"%s>%s</a>' % (href, current, label))
+    return (
+        '<nav id="nav" aria-label="Main navigation">\n'
+        '<div class="nav-logo"><a class="wordmark" href="/en/">Sadegh Vahidi</a></div>\n'
+        '<div class="nav-actions">\n'
+        '<details class="nav-menu" id="navMenu">\n'
+        '<summary class="nav-menu-toggle"><span class="nav-menu-icon" aria-hidden="true">'
+        "<span></span><span></span><span></span></span>"
+        '<span class="nav-menu-label">Menu</span></summary>\n'
+        '<div class="nav-menu-panel" id="navMenuPanel">\n'
+        + "".join(links)
+        + "\n</div>\n</details>\n"
+        '<a class="lang-switch" href="%s" hreflang="fa" lang="fa" '
+        'aria-label="فا — نسخهٔ فارسی" title="فارسی">فا</a>\n'
+        "</div>\n</nav>" % fa_path
     )
-    nav = nav.replace(' aria-current="page"', "")
-    nav = nav.replace(
-        'aria-label="ناوبری اصلی / Main navigation"', 'aria-label="Main navigation"'
-    )
-    nav = rewrite(nav)
-    switch = (
-        '<a class="lang-switch" href="%s?lang=fa" hreflang="fa" lang="fa" '
-        'aria-label="فا — نسخهٔ فارسی" title="فارسی">فا</a>' % fa_path
-    )
-    nav = re.sub(r'<a class="lang-switch"[^>]*>.*?</a>', switch, nav, flags=re.S)
-    nav = re.sub(
-        r'<button[^>]*id="langToggle"[^>]*>.*?</button>', switch, nav, flags=re.S
-    )
-    # aria-current on the page the visitor is actually reading, inside the
-    # English menu panel only (the wordmark also links to /en/).
-    panel = nav.find('<span class="lang-en">')
-    head_part, panel = nav[:panel], nav[panel:]
-    panel = panel.replace(
-        'href="%s"' % en_path, 'href="%s" aria-current="page"' % en_path, 1
-    )
-    return head_part + panel
+
+
+FA_TO_EN_LABELS = {
+    "خانه": "Home",
+    "درباره": "About",
+    "پروژه‌ها": "Projects",
+    "آثار": "Works",
+    "خدمات": "Services",
+    "فروشگاه": "Shop",
+    "مجله": "Magazine",
+    "گالری": "Gallery",
+    "تماس": "Contact",
+    "رزومه": "Resume",
+}
+
+
+def localized_blocks(source, head, en_url, plain, plain_desc):
+    """Carry the source page's JSON-LD into its English edition.
+
+    One language per document: the Persian FAQ block stays on the Persian
+    page, while the English FAQ block moves here. Breadcrumb labels and
+    entity URLs are rewritten to the /en/ location.
+    """
+    blocks = []
+    for body in re.findall(
+        r'<script type="application/ld\+json">\s*(.*?)\s*</script>', head, re.S
+    ):
+        try:
+            data = json.loads(body)
+        except ValueError:
+            continue
+        kind = data.get("@type")
+        if kind == "FAQPage":
+            if data.get("inLanguage") != "en":
+                continue
+        elif kind == "BreadcrumbList":
+            for item in data.get("itemListElement", []):
+                item["name"] = FA_TO_EN_LABELS.get(item.get("name"), item.get("name"))
+                item["item"] = item.get("item", "").replace(
+                    "https://sadeghvahidi.ir/", "https://sadeghvahidi.ir/en/", 1
+                )
+        elif kind in ("CollectionPage", "ContactPage", "WebPage"):
+            data["name"] = plain
+            data["description"] = plain_desc
+            data["url"] = en_url
+            data["inLanguage"] = "en"
+        elif kind == "Service":
+            data["url"] = en_url
+        elif kind == "Person" and data.get("url", "").startswith(
+            "https://sadeghvahidi.ir/"
+        ):
+            data["url"] = en_url
+        blocks.append(data)
+    # Blocks that only exist in English live next to the extracted body, so
+    # the Persian document never carries a second language's schema.
+    extra = os.path.join(EN_SRC, source + ".jsonld")
+    if os.path.exists(extra):
+        with io.open(extra, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        blocks.extend(payload if isinstance(payload, list) else [payload])
+    return blocks
 
 
 def build_page(source, out, fa_path, en_path):
     src = read(source)
     head = src[: src.find("</head>")]
     title, desc, og_type = head_values(src)
-    start, end = wrapper_span(src)
-    block = rewrite(src[start:end])
+    block = rewrite(read_en_block(source))
 
     main_close = src.find("</main>")
-    after_wrapper = rewrite(src[end + len("</div>") : main_close])
     tail = rewrite(src[main_close + len("</main>") : src.find("</body>")])
 
-    nav = build_nav(src, en_path, fa_path)
+    nav = build_nav(en_path, fa_path)
     icon = re.search(r'<link href="data:image/svg[^>]*rel="icon"[^>]*>', head)
     icon = icon.group(0) if icon else ""
     styles = "\n".join(re.findall(r"<style>.*?</style>", head, re.S))
@@ -170,28 +255,23 @@ def build_page(source, out, fa_path, en_path):
     plain = htmllib.unescape(re.sub(r"<[^>]+>", "", title))
     plain_desc = htmllib.unescape(desc)
 
-    blocks = [
-        {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "name": plain,
-            "url": en_url,
-            "description": plain_desc,
-            "inLanguage": "en",
-            "isPartOf": {
-                "@type": "WebSite",
-                "name": "Sadegh Vahidi",
-                "url": "https://sadeghvahidi.ir/",
-            },
-        }
-    ]
-    if source == "index.html":
-        for body in re.findall(
-            r'<script type="application/ld\+json">\s*(.*?)\s*</script>', head, re.S
-        ):
-            if '"@type":"Person"' in body or '"@type": "Person"' in body:
-                blocks.insert(0, json.loads(body))
-                break
+    blocks = localized_blocks(source, head, en_url, plain, plain_desc)
+    if not any(b.get("@type") == "WebPage" for b in blocks):
+        blocks.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": plain,
+                "url": en_url,
+                "description": plain_desc,
+                "inLanguage": "en",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Sadegh Vahidi",
+                    "url": "https://sadeghvahidi.ir/",
+                },
+            }
+        )
     jsonld = "\n".join(
         '<script type="application/ld+json">\n%s\n</script>'
         % json.dumps(b, ensure_ascii=False, separators=(",", ":"))
@@ -202,7 +282,7 @@ def build_page(source, out, fa_path, en_path):
 <html data-default-locale="en" data-lang-locked="en" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
-<link href="/assets/fonts/vazirmatn-arabic.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
+<link href="/assets/fonts/vazirmatn-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
@@ -233,7 +313,7 @@ def build_page(source, out, fa_path, en_path):
 </head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
 {nav}
-<main id="main">{block}</div>{after}</main>{tail}
+<main id="main">{block}</main>{tail}
 </body>
 </html>
 """.format(
@@ -248,7 +328,6 @@ def build_page(source, out, fa_path, en_path):
         styles=styles,
         nav=nav,
         block=block,
-        after=after_wrapper,
         tail=tail,
     )
 

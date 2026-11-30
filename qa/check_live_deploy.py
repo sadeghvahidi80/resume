@@ -193,14 +193,8 @@ def check(name, ok):
 
 
 def h1_ok(text):
-    """Exactly one h1 per language view (bilingual pages render two views)."""
-    marker = re.search(r'<(?:div|section) class="lang-en">', text)
-    if marker is None:
-        return len(re.findall(r"<h1[ >]", text)) == 1
-    return (
-        len(re.findall(r"<h1[ >]", text[: marker.start()])) == 1
-        and len(re.findall(r"<h1[ >]", text[marker.start() :])) == 1
-    )
+    """Exactly one h1 per document; each language is its own document."""
+    return len(re.findall(r"<h1[ >]", text)) == 1
 
 
 status, home = get("")
@@ -208,16 +202,47 @@ check("home 200", status == 200)
 check("home: Ravan Yar 2.0 ready (fa)", home.count("نسخهٔ ۲٫۰ آمادهٔ انتشار") == 1)
 check("home: old in-development wording gone", "در حال توسعه" not in home)
 check(
-    "home: menu label visible (fa)",
-    '<span class="nav-menu-label"><span class="lang-fa">منو</span>' in home,
+    "home: menu label visible (fa)", '<span class="nav-menu-label">منو</span>' in home
 )
 check("home: menu has shop link", '<a href="/shop.html">فروشگاه</a>' in home)
 check("home: menu has gallery link", '<a href="/gallery.html">گالری</a>' in home)
-check("home: works links fa", home.count('<a href="works.html">آثار</a>') == 2)
-check("home: works links en", home.count('<a href="works.html">Works</a>') == 2)
+check(
+    "home: works linked in nav + footer",
+    home.count('href="works.html"') == 1 and home.count('href="/works.html"') == 1,
+)
 check("home: body font preload", "vazirmatn-arabic.woff2" in home)
-check("home: one h1 per language view", h1_ok(home))
+check("home: one h1", h1_ok(home))
 check("home: no /index.html links", 'href="index.html"' not in home)
+check(
+    "home: single-language document",
+    'class="lang-fa"' not in home and 'class="lang-en"' not in home,
+)
+check(
+    "home: language switch points at /en/",
+    re.search(r'<a class="lang-switch"[^>]*href="/en/"', home) is not None,
+)
+
+status, home_en = get("en/")
+check("en home 200", status == 200)
+check(
+    "en home: lang/dir",
+    'data-lang-locked="en"' in home_en
+    and 'lang="en"' in home_en
+    and 'dir="ltr"' in home_en,
+)
+check("en home: one h1", h1_ok(home_en))
+check(
+    "en home: works linked in nav + footer",
+    home_en.count('href="/en/works.html"') == 2,
+)
+check(
+    "en home: gallery linked in nav + footer",
+    home_en.count('href="/en/gallery.html"') == 2,
+)
+check(
+    "en home: language switch points at /",
+    re.search(r'<a class="lang-switch"[^>]*href="/"', home_en) is not None,
+)
 
 status, works = get("works.html")
 title = re.search(r"<title[^>]*>(.*?)</title>", works, re.S)
@@ -226,13 +251,13 @@ check(
     "works: title",
     bool(title) and title.group(1).strip() == "آثار و شواهد — صادق وحیدی",
 )
-check("works: one h1 per language view", h1_ok(works))
-check("works: self links", works.count('href="works.html"') == 4)
-check("works: menu self links", works.count('href="/works.html"') == 2)
+check("works: one h1", h1_ok(works))
+check(
+    "works: nav + footer self links",
+    works.count('href="works.html"') == 1 and works.count('href="/works.html"') == 1,
+)
 check("works: 2 JSON-LD blocks", works.count("application/ld+json") == 2)
 check("works: Ravan Yar 2.0 (fa)", "نسخهٔ ۲٫۰ آمادهٔ انتشار است" in works)
-check("works: Ravan Yar 2.0 (en)", "version 2.0 is ready for release" in works)
-check("works: not released (en)", "public build is not out yet" in works)
 check("works: Ensaf link", "ensafnews.com/647785/" in works)
 check("works: both demos", "/demos/ravanyar/" in works and "/demos/karabi/" in works)
 check(
@@ -242,15 +267,9 @@ check(
 check("works: Poolaki link", "poolaki.app/blog/" in works)
 check("works: Maktabkhooneh link", "maktabkhooneh.org/mag/sln-in-excel/" in works)
 check("works: 43 works stated (fa)", "۴۳ اثر" in works)
-check("works: 43 works stated (en)", "43 works" in works)
 check(
     "works: inclusion rule (fa)",
     "هر مدخل یا لینک عمومی دارد یا در صفحهٔ پروژه‌ها و آرشیو رزومه به آن ارجاع شده است"
-    in works,
-)
-check(
-    "works: inclusion rule (en)",
-    "each entry either carries a public link or is referenced on the projects page"
     in works,
 )
 check("works: no /index.html links", 'href="index.html"' not in works)
@@ -259,12 +278,38 @@ check(
     "gsn-33753/%d9%85%d9%82%d8%a7%db%8c%d8%b3%d9%87-%da%af%d9%88%d8%b4%db%8c" in works,
 )
 
-status, works_en = get("works.html?lang=en")
-check("works?lang=en 200", status == 200)
-check("works?lang=en: same document (JS switch)", works_en == works)
+status, works_en = get("en/works.html")
+title_en = re.search(r"<title[^>]*>(.*?)</title>", works_en, re.S)
+check("en works 200", status == 200)
 check(
-    "works?lang=en: both language blocks present",
-    "Works &amp; evidence" in works_en and "آثار و شواهد" in works_en,
+    "en works: title",
+    bool(title_en)
+    and title_en.group(1).strip() == "Works &amp; evidence — Sadegh Vahidi",
+)
+check("en works: one h1", h1_ok(works_en))
+check(
+    "en works: nav + footer self links",
+    works_en.count('href="/en/works.html"') == 2,
+)
+check("en works: Ravan Yar 2.0", "version 2.0 is ready for release" in works_en)
+check("en works: not released", "public build is not out yet" in works_en)
+check("en works: 43 works stated", "43 works" in works_en)
+check(
+    "en works: inclusion rule",
+    "each entry either carries a public link or is referenced on the projects page"
+    in works_en,
+)
+check(
+    "en works: both demos",
+    "/demos/ravanyar/" in works_en and "/demos/karabi/" in works_en,
+)
+check("en works: Poolaki link", "poolaki.app/blog/" in works_en)
+
+status, sitejs = get("assets/site.js")
+check("site.js 200", status == 200)
+check(
+    "site.js: ?lang=en maps to the English tree",
+    "/en/" in sitejs and "window.location.replace" in sitejs,
 )
 
 status, css = get("assets/style.css")
@@ -285,29 +330,24 @@ check(
     "https://sadeghvahidi.ir/lead-harvest.html" in locs,
 )
 
+_shop_ids = (
+    "consult-45",
+    "process-audit",
+    "sop-sprint",
+    "site-build",
+    "research-report",
+)
 status, shop = get("shop.html")
 check("shop 200", status == 200)
-check(
-    "shop: public tariff in both languages",
-    'id="shop-tariff"' in shop and 'id="en-shop-tariff"' in shop,
-)
+check("shop: Persian tariff", 'id="shop-tariff"' in shop)
 check(
     "shop: five buyable products",
-    all(
-        ('data-product="%s"' % pid) in shop
-        for pid in (
-            "consult-45",
-            "process-audit",
-            "sop-sprint",
-            "site-build",
-            "research-report",
-        )
-    )
+    all(('data-product="%s"' % pid) in shop for pid in _shop_ids)
     and 'data-product="lead-harvest"' not in shop,
 )
 check(
     "shop: links the standalone data page",
-    shop.count('href="lead-harvest.html"') == 2,
+    shop.count('href="lead-harvest.html"') == 1,
 )
 check(
     "shop: prices are static html, no js needed",
@@ -316,19 +356,43 @@ check(
     and 'data-price-toman="5000000"' in shop,
 )
 
+status, shop_en = get("en/shop.html")
+check("en shop 200", status == 200)
+check("en shop: English tariff", 'id="en-shop-tariff"' in shop_en)
+check(
+    "en shop: five buyable products",
+    all(('data-product="%s"' % pid) in shop_en for pid in _shop_ids)
+    and 'data-product="lead-harvest"' not in shop_en,
+)
+check(
+    "en shop: links the standalone data page",
+    shop_en.count('href="/en/lead-harvest.html"') == 1,
+)
+
 status, lh = get("lead-harvest.html")
 check("lead-harvest 200", status == 200)
 check(
-    "lead-harvest: both languages present",
-    "داده و لید، با" in lh and "Data and leads, with" in lh,
+    "lead-harvest: single-language document",
+    'class="lang-fa"' not in lh and 'class="lang-en"' not in lh,
 )
 check(
     "lead-harvest: public-source boundary",
-    "فقط منبع عمومی" in lh and "Public sources only" in lh,
+    "فقط منبع عمومی" in lh,
 )
 check(
     "lead-harvest: no per-1,000 sale language",
-    "هر ۱٬۰۰۰ شماره" not in lh and "Per 1,000" not in lh,
+    "هر ۱٬۰۰۰ شماره" not in lh,
+)
+
+status, lh_en = get("en/lead-harvest.html")
+check("en lead-harvest 200", status == 200)
+check(
+    "en lead-harvest: public-source boundary",
+    "Public sources only" in lh_en,
+)
+check(
+    "en lead-harvest: no per-1,000 sale language",
+    "Per 1,000" not in lh_en,
 )
 
 status, rfa = get("resume/fa/")
@@ -376,36 +440,53 @@ check(
 )
 
 status, projects = get("projects.html")
+status_en, projects_en = get("en/projects.html")
 check("projects 200", status == 200)
-check("projects: Tafviz typo gone", "Tafviz" not in projects)
+check("en projects 200", status_en == 200)
+check(
+    "projects: Tafviz typo gone",
+    "Tafviz" not in projects and "Tafviz" not in projects_en,
+)
 check(
     "projects: Jenzadegi transliteration",
-    "Jenzadegi" in projects and "Jen-zedegi" not in projects,
+    "Jen-zedegi" not in projects
+    and "Jenzadegi" in projects_en
+    and "Jen-zedegi" not in projects_en,
 )
 check("projects: no /index.html links", 'href="index.html"' not in projects)
 check(
     "projects: no operational-use claim",
     "سامانه فعال — در حال استفاده" not in projects
-    and "Live system — in use" not in projects,
+    and "Live system — in use" not in projects_en,
 )
 check(
     "works: no operational-use claim",
     "سامانه فعال است و در عملیات تعمیرات استفاده می‌شود" not in works
-    and "is live and used in repair operations" not in works,
+    and "is live and used in repair operations" not in works_en,
 )
 check(
     "works: softened Karabi wording",
     "سامانه طراحی و توسعه داده شد" in works
-    and "The system was designed and developed" in works,
+    and "The system was designed and developed" in works_en,
 )
 
 status, contact = get("contact.html")
+status_en, contact_en = get("en/contact.html")
 check("contact 200", status == 200)
+check("en contact 200", status_en == 200)
 check(
     "contact: domain email mailto x2",
     contact.count('href="mailto:contact@sadeghvahidi.ir"') >= 2,
 )
-check("contact: no personal gmail", "sadeghvahidi80@gmail.com" not in contact)
+check(
+    "en contact: domain email",
+    contact_en.count('href="mailto:contact@sadeghvahidi.ir"') >= 1,
+)
+check(
+    "contact: no personal gmail",
+    "sadeghvahidi80@gmail.com" not in contact
+    and "sadeghvahidi80@gmail.com" not in contact_en,
+)
 check(
     "home: domain email present",
     home.count("contact@sadeghvahidi.ir") >= 2,
@@ -419,14 +500,27 @@ check(
     "gallery: title",
     bool(gtitle) and gtitle.group(1).strip() == "گزیدهٔ تصاویر — صادق وحیدی",
 )
-check("gallery: one h1 per language view", h1_ok(gallery))
+check("gallery: one h1", h1_ok(gallery))
 check("gallery: grid container", "data-gallery" in gallery)
-check("gallery: footer self link x4", gallery.count('href="gallery.html"') == 4)
-check("home: gallery footer link x4", home.count('href="gallery.html"') == 4)
 check(
-    "home: gallery label in both locales",
-    ">گالری</a>" in home and ">Gallery</a>" in home,
+    "gallery: nav + footer self links",
+    gallery.count('href="gallery.html"') == 1
+    and gallery.count('href="/gallery.html"') == 1,
 )
+check(
+    "home: gallery linked in nav + footer",
+    home.count('href="gallery.html"') == 1 and home.count('href="/gallery.html"') == 1,
+)
+check("home: gallery label (fa)", ">گالری</a>" in home)
+
+status, gallery_en = get("en/gallery.html")
+check("en gallery 200", status == 200)
+check("en gallery: one h1", h1_ok(gallery_en))
+check(
+    "en gallery: nav + footer self links",
+    gallery_en.count('href="/en/gallery.html"') == 2,
+)
+check("en home: gallery label", ">Gallery</a>" in home_en)
 
 status, gdata = get("assets/gallery-data.js")
 check("gallery data 200", status == 200)
@@ -436,14 +530,18 @@ check("gallery data: webp only", "/gallery/" in gdata and ".jpg" not in gdata)
 status, _console = fetch_bytes("assets/maten-console.webp")
 check("MATEN console image 200", status == 200 and len(_console) > 20000)
 check(
-    "works: MATEN console image x2",
-    works.count('src="assets/maten-console.webp"') == 2,
+    "works: MATEN console image per language",
+    works.count('src="assets/maten-console.webp"') == 1
+    and works_en.count('src="/assets/maten-console.webp"') == 1,
 )
 check(
-    "works: console redaction disclosed",
-    "نام داخلی محصول و شناسه‌های مشتری برای حفظ محرمانگی محو شده‌اند" in works
-    and "The internal product name and customer identifiers are masked for confidentiality"
-    in works,
+    "works: console redaction disclosed (fa)",
+    "نام داخلی محصول و شناسه‌های مشتری برای حفظ محرمانگی محو شده‌اند" in works,
+)
+check(
+    "en works: console redaction disclosed",
+    "The internal product name and customer identifiers are masked for confidentiality"
+    in works_en,
 )
 
 for i in (1, 5, 11):
@@ -453,25 +551,39 @@ for i in (1, 5, 11):
 # --- 2026-11-22 SEO/GEO: Service + FAQPage schema, visible FAQ, webp signature
 status, svc = get("services.html")
 svc_types = re.findall(
-    r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"([A-Za-z]+)"',
+    r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"([A-Za-z]+)"',
     svc,
 )
 check("services 200", status == 200)
 check(
     "services: schema types in order",
-    svc_types == ["BreadcrumbList", "Service", "FAQPage", "FAQPage"],
+    svc_types == ["BreadcrumbList", "Service", "FAQPage"],
 )
 check("services: 6 offers in Service catalog", svc.count('"@type":"Offer"') == 6)
-check("services: 8 FAQ items", svc.count('<details class="faq-item"') == 8)
-check(
-    "services: 12 service detail toggles", svc.count('<details class="svc-more"') == 12
-)
-check("services: 20 summaries", svc.count("<summary>") == 20)
-check(
-    "services: FAQ sections in both locales",
-    '<section id="faq">' in svc and '<section id="en-faq">' in svc,
-)
+check("services: 4 FAQ items", svc.count('<details class="faq-item"') == 4)
+check("services: 6 service detail toggles", svc.count('<details class="svc-more"') == 6)
+check("services: 10 summaries", svc.count("<summary>") == 10)
+check("services: Persian FAQ section", '<section id="faq">' in svc)
 check("services: FAQ styled", ".faq-item>summary::after" in css)
+
+status, svc_en = get("en/services.html")
+svc_en_types = re.findall(
+    r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"([A-Za-z]+)"',
+    svc_en,
+)
+check("en services 200", status == 200)
+check(
+    "en services: schema types in order",
+    svc_en_types == ["BreadcrumbList", "Service", "FAQPage", "WebPage"],
+)
+check("en services: 6 offers", svc_en.count('"@type":"Offer"') == 6)
+check("en services: 4 FAQ items", svc_en.count('<details class="faq-item"') == 4)
+check(
+    "en services: 6 service detail toggles",
+    svc_en.count('<details class="svc-more"') == 6,
+)
+check("en services: 10 summaries", svc_en.count("<summary>") == 10)
+check("en services: English FAQ section", '<section id="en-faq">' in svc_en)
 
 status, mgz = get("magazine.html")
 check("magazine 200", status == 200)
@@ -485,7 +597,15 @@ check(
     mgz.count('"@type":"ListItem"') == 2
     and "magazine/agency-mongol-narrative.html" in mgz,
 )
-check("magazine: 4 article cards", mgz.count('class="mag-card"') == 4)
+check("magazine: 2 article cards (fa)", mgz.count('class="mag-card"') == 2)
+
+status, mgz_en = get("en/magazine.html")
+check("en magazine 200", status == 200)
+check("en magazine: 2 article cards", mgz_en.count('class="mag-card"') == 2)
+check(
+    "en magazine: ItemList carries both articles",
+    mgz_en.count('"@type":"ListItem"') == 2,
+)
 
 status, art = get("magazine/content-system-customers.html")
 check("article 200", status == 200)
@@ -522,20 +642,37 @@ check("ensaf essay: publisher date", '"datePublished": "2026-06-16"' in essay)
 check("ensaf essay: attribution", "ensafnews.com/647785/" in essay)
 check("ensaf essay: back to magazine", 'href="/magazine.html"' in essay)
 
-_new = sorted(
+_edited = sorted(
     u
     for u, d in re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", sitemap)
-    if d == "2026-11-22"
+    if d == "2026-12-01"
 )
 check(
-    "sitemap: 6 edited pages at 2026-11-22",
-    _new
+    "sitemap: 23 single-language pages at 2026-12-01",
+    _edited
     == [
+        "https://sadeghvahidi.ir/",
+        "https://sadeghvahidi.ir/about.html",
+        "https://sadeghvahidi.ir/contact.html",
+        "https://sadeghvahidi.ir/en/",
+        "https://sadeghvahidi.ir/en/about.html",
+        "https://sadeghvahidi.ir/en/contact.html",
+        "https://sadeghvahidi.ir/en/gallery.html",
+        "https://sadeghvahidi.ir/en/lead-harvest.html",
+        "https://sadeghvahidi.ir/en/magazine.html",
+        "https://sadeghvahidi.ir/en/projects.html",
+        "https://sadeghvahidi.ir/en/services.html",
+        "https://sadeghvahidi.ir/en/shop.html",
+        "https://sadeghvahidi.ir/en/works.html",
+        "https://sadeghvahidi.ir/gallery.html",
+        "https://sadeghvahidi.ir/lead-harvest.html",
         "https://sadeghvahidi.ir/magazine.html",
         "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html",
         "https://sadeghvahidi.ir/magazine/content-system-customers.html",
         "https://sadeghvahidi.ir/projects.html",
+        "https://sadeghvahidi.ir/resume.html",
         "https://sadeghvahidi.ir/services.html",
+        "https://sadeghvahidi.ir/shop.html",
         "https://sadeghvahidi.ir/works.html",
     ],
 )
@@ -545,25 +682,12 @@ _retired = sorted(
     if d == "2026-11-28"
 )
 check(
-    "sitemap: 13 edited pages at 2026-11-28",
+    "sitemap: 2 live resume editions at 2026-11-28",
     _retired
-    == sorted(
-        [
-            "https://sadeghvahidi.ir/resume.html",
-            "https://sadeghvahidi.ir/resume/en/",
-            "https://sadeghvahidi.ir/resume/fa/",
-            "https://sadeghvahidi.ir/en/",
-            "https://sadeghvahidi.ir/en/about.html",
-            "https://sadeghvahidi.ir/en/contact.html",
-            "https://sadeghvahidi.ir/en/gallery.html",
-            "https://sadeghvahidi.ir/en/lead-harvest.html",
-            "https://sadeghvahidi.ir/en/magazine.html",
-            "https://sadeghvahidi.ir/en/projects.html",
-            "https://sadeghvahidi.ir/en/services.html",
-            "https://sadeghvahidi.ir/en/shop.html",
-            "https://sadeghvahidi.ir/en/works.html",
-        ]
-    ),
+    == [
+        "https://sadeghvahidi.ir/resume/en/",
+        "https://sadeghvahidi.ir/resume/fa/",
+    ],
 )
 
 # --- 2026-11-25: the edge must send the baseline headers to every visitor.

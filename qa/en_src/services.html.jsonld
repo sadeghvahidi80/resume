@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the price set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Listed services have a fixed price in the shop. For a larger or combined scope, the amount comes in a written proposal after the scope is defined; no final figure is quoted before that agreement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Requests are reviewed at the first working opportunity. The start date depends on the agreed scope and current capacity, and is stated in the proposal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the timeline fixed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The timeframe, meetings and delivery points are written into the proposal. Scope or schedule changes happen only by written agreement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the deliverables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ownership terms and payment are written into each project agreement. For shop purchases, payment goes through ZarinPal and card details are never stored on this site."
+      }
+    }
+  ]
+}

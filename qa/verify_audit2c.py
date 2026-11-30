@@ -14,6 +14,10 @@ def read(rel):
     ).read()
 
 
+def read_en(rel):
+    return read("en/" + rel)
+
+
 def check(cond, label):
     print(("PASS " if cond else "FAIL ") + label)
     if not cond:
@@ -21,22 +25,32 @@ def check(cond, label):
 
 
 ix = read("index.html")
+ix_en = read_en("index.html")
 pr = read("projects.html")
+pr_en = read_en("projects.html")
 sv = read("services.html")
+sv_en = read_en("services.html")
 ab = read("about.html")
+ab_en = read_en("about.html")
 ct = read("contact.html")
+ct_en = read_en("contact.html")
 rfa = read(r"resume\fa\index.html")
 ren = read(r"resume\en\index.html")
 
 print("### home")
 check(ix.count("پروژه‌های <em>منتخب</em>") == 1, "home: selected projects label FA")
-check(ix.count("Selected <em>projects</em>") == 1, "home: selected projects label EN")
+check(
+    ix_en.count("Selected <em>projects</em>") == 1,
+    "home: selected projects label EN",
+)
 check(ix.count("چهار نمونهٔ منتخب برای تنوع حوزه") == 1, "home: selection note FA")
 check(
-    ix.count("Four selected pieces for range of field") == 1, "home: selection note EN"
+    ix_en.count("Four selected pieces for range of field") == 1,
+    "home: selection note EN",
 )
 check(
-    ix.count("سبزوار (کرابی)") == 1 and ix.count("(Karabi)") == 1, "home: Karabi named"
+    ix.count("سبزوار (کرابی)") == 1 and ix_en.count("(Karabi)") == 1,
+    "home: Karabi named",
 )
 check(
     "پنل مدیریت امن" not in ix and "secure admin panel" not in ix,
@@ -46,7 +60,7 @@ check(
     ix.count("خروجی‌های حرفه‌ای و <em>دستاوردها</em>") == 1, "home: evidence heading FA"
 )
 check(
-    ix.count("Professional outputs &amp; <em>achievements</em>") == 1,
+    ix_en.count("Professional outputs &amp; <em>achievements</em>") == 1,
     "home: evidence heading EN",
 )
 check(
@@ -54,32 +68,32 @@ check(
     "home: products label FA",
 )
 check(
-    "Products and systems built: MATEN · Ravan Yar · Karabi" in ix,
+    "Products and systems built: MATEN · Ravan Yar · Karabi" in ix_en,
     "home: products label EN",
 )
 
 print("\n### projects")
 check("شش نمونه‌کار <em>منتخب</em>" in pr, "projects: heading FA")
-check("Six <em>selected</em> case studies" in pr, "projects: heading EN")
+check("Six <em>selected</em> case studies" in pr_en, "projects: heading EN")
 check(
-    pr.count("سبزوار (کرابی)") == 1 and pr.count("(Karabi)") == 1,
+    pr.count("سبزوار (کرابی)") == 1 and pr_en.count("(Karabi)") == 1,
     "projects: Karabi named",
 )
 check(
-    "۲۲۴ مهارت ثبت‌شده" in pr and "224 registered skills" in pr,
+    "۲۲۴ مهارت ثبت‌شده" in pr and "224 registered skills" in pr_en,
     "MATEN: registry skills",
 )
 check("2 base platforms" not in pr, "MATEN: EN parity (no 2 platforms)")
 check("نمونهٔ عمومی این سامانه منتشر نشده است." in pr, "MATEN: no public release FA")
-check("This system has no public release." in pr, "MATEN: no public release EN")
+check("This system has no public release." in pr_en, "MATEN: no public release EN")
 check("بدون وابستگی به APIهای تجاری شخص ثالث" in pr, "Ravan: dependency wording FA")
 check(
-    "does not depend on third-party commercial APIs" in pr,
+    "does not depend on third-party commercial APIs" in pr_en,
     "Ravan: dependency wording EN",
 )
 check(
     "همان ابتکار مستقل و غیرانتفاعی" in pr
-    and "same independent nonprofit initiative" in pr,
+    and "same independent nonprofit initiative" in pr_en,
     "Ravan: resume cross-reference",
 )
 check("ronix.ir</a>" not in pr, "project 2: no Ronix homepage link")
@@ -88,46 +102,55 @@ check(
     "difference-between-tig-and-mma-welding-machine" in pr,
     "project 2: direct Ronix article",
 )
-check(pr.count("poolaki.app/blog/") == 4, "project 2: two direct Poolaki articles")
+check(
+    pr.count("poolaki.app/blog/") == 2 and pr_en.count("poolaki.app/blog/") == 2,
+    "project 2: two direct Poolaki articles per language",
+)
 
 print("\n### services")
 check("۳ تا ۶ ماه، یا همراهی ماهانه" in sv, "services: engagement model FA")
 check(
-    "estimated 3–6 months, or a monthly retainer" in sv, "services: engagement model EN"
+    "estimated 3–6 months, or a monthly retainer" in sv_en,
+    "services: engagement model EN",
 )
 check(
     "دو سطح: مشاوره و طراحی سیستم؛ یا طراحی، مستندسازی و پیاده‌سازی." in sv,
     "services: two levels FA",
 )
-check("Two levels: consulting and system design" in sv, "services: two levels EN")
+check("Two levels: consulting and system design" in sv_en, "services: two levels EN")
 check(
     "پنل اجرای dev" not in sv and "dev execution panel" not in sv,
     "services: panel renamed",
 )
 check(
-    "داشبورد مدیریت و پیگیری توسعه" in sv and "development tracking dashboard" in sv,
+    "داشبورد مدیریت و پیگیری توسعه" in sv
+    and "development tracking dashboard" in sv_en,
     "services: new panel label",
 )
 check("پژوهش ثانویه، تحلیل رقبا، تحلیل مشتری" in sv, "services: research methods FA")
 check(
-    "secondary research, competitor analysis, customer analysis" in sv,
+    "secondary research, competitor analysis, customer analysis" in sv_en,
     "services: research methods EN",
 )
 check("تعداد صفحه‌ها، نسخهٔ فارسی/انگلیسی" in sv, "services: web scope options FA")
-check("page count, Farsi/English versions" in sv, "services: web scope options EN")
+check(
+    "page count, Farsi/English versions" in sv_en,
+    "services: web scope options EN",
+)
 
 print("\n### about")
 check(
-    "مسیر حرفه‌ای <em>منتخب</em>" in ab and "Selected <em>career path</em>" in ab,
+    "مسیر حرفه‌ای <em>منتخب</em>" in ab
+    and "Selected <em>career path</em>" in ab_en,
     "about: career heading",
 )
 check(
-    "باور من به سیستم‌سازی" in ab and "My belief about systems" in ab,
+    "باور من به سیستم‌سازی" in ab and "My belief about systems" in ab_en,
     "about: quote label",
 )
 check("همکاری حرفه‌ای با بیش از ۷ سازمان و برند" in ab, "about: 7+ wording FA")
 check(
-    "Professional collaboration with 7+ organizations and brands" in ab,
+    "Professional collaboration with 7+ organizations and brands" in ab_en,
     "about: 7+ wording EN",
 )
 check("مدیرعامل" not in ab and "CEO" not in ab, "about: no CEO wording")
@@ -135,10 +158,17 @@ check("مدیرعامل" not in ab and "CEO" not in ab, "about: no CEO wording")
 print("\n### contact")
 check("Formspree" in ct, "contact: service named")
 check("بودجه تقریبی (تومان، اختیاری)" in ct, "contact: budget unit FA")
-check("Approximate budget (USD or EUR, optional)" in ct, "contact: budget unit EN")
+check(
+    "Approximate budget (USD or EUR, optional)" in ct_en,
+    "contact: budget unit EN",
+)
 ct_plain = ct.replace("&nbsp;", " ")
 check("شمارهٔ اصلی" in ct_plain and "شمارهٔ دوم" in ct_plain, "contact: phone labels FA")
-check("— primary" in ct_plain and "— secondary" in ct_plain, "contact: phone labels EN")
+ct_en_plain = ct_en.replace("&nbsp;", " ")
+check(
+    "— primary" in ct_en_plain and "— secondary" in ct_en_plain,
+    "contact: phone labels EN",
+)
 
 print("\n### resumes")
 check("همه با لینک مستقیم" not in rfa, "resume FA: direct-link claim removed")
