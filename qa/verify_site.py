@@ -317,7 +317,22 @@ check(
 )
 check('href="https://ensafnews.com/647785/"' in wk, "works: Ensaf article linked")
 check('href="/demos/ravanyar/"' in wk, "works: Ravan Yar demo linked")
-check('href="/demos/karabi/"' in wk, "works: Karabi demo linked")
+check('href="https://sabzevartamir.ir"' in wk, "works: Karabi live site linked (fa)")
+check('href="https://sabzevartamir.ir"' in wk_en, "works: Karabi live site linked (en)")
+check('href="https://nasibagol.ir"' in wk, "works: Nasibeh Gol live site linked (fa)")
+check(
+    'href="https://nasibagol.ir"' in wk_en, "works: Nasibeh Gol live site linked (en)"
+)
+check(
+    "assets/shots/sabzevartamir-1280.webp" in wk
+    and "assets/shots/nasibagol-1280.webp" in wk,
+    "works: live-site screenshots present (fa)",
+)
+check(
+    "/assets/shots/sabzevartamir-1280.webp" in wk_en
+    and "/assets/shots/nasibagol-1280.webp" in wk_en,
+    "works: live-site screenshots present (en)",
+)
 check("نسخهٔ ۲٫۰ آمادهٔ انتشار است" in wk, "works: Ravan Yar 2.0 status (fa)")
 check("version 2.0 is ready for release" in wk_en, "works: Ravan Yar 2.0 status (en)")
 check("۴۳ اثر" in wk, "works: archive count reference (fa)")
@@ -487,8 +502,7 @@ check(
         "https://sadeghvahidi.ir/resume/en/",
         "https://sadeghvahidi.ir/resume/fa/",
     ],
-    "sitemap: live resume editions keep the 2026-11-28 lastmod (got %s)"
-    % (_retired,),
+    "sitemap: live resume editions keep the 2026-11-28 lastmod (got %s)" % (_retired,),
 )
 
 for _lang in ("ar", "de", "es", "fr", "it", "ru", "zh"):

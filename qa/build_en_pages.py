@@ -100,7 +100,9 @@ def wrapper_span(src):
 def rewrite(html):
     """Make every URL in an extracted block absolute for the /en/ location."""
     html = re.sub(
-        r'srcset="[^"]*"', lambda m: m.group(0).replace("assets/", "/assets/"), html
+        r'srcset="[^"]*"',
+        lambda m: re.sub(r"(?<![\w./-])assets/", "/assets/", m.group(0)),
+        html,
     )
     html = re.sub(r'\b(src|poster)="assets/', r'\1="/assets/', html)
     html = html.replace('href="assets/', 'href="/assets/')

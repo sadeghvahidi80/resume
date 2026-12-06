@@ -886,8 +886,6 @@ html[lang="fa"] .nav-menu-panel a{letter-spacing:0}
 
 html[lang="fa"] .hero-name-row{flex-direction:row-reverse}
 
-}
-
 /* Task 6: contact form */
 .cf-field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.1rem}
 .cf-field label{font-size:.8rem;color:var(--pale);letter-spacing:.06em}
