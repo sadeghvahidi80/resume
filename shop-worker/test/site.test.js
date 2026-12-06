@@ -4,7 +4,11 @@ import test from "node:test";
 
 import { visibleProducts } from "../src/catalog.js";
 
-const html = fs.readFileSync(new URL("../../shop.html", import.meta.url), "utf8");
+// Since the fa/en split, each language has its own shop page; the contract
+// below still expects one card and one tariff row per language, so read both.
+const html = ["../../shop.html", "../../en/shop.html"]
+  .map((rel) => fs.readFileSync(new URL(rel, import.meta.url), "utf8"))
+  .join("\n");
 
 const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 
