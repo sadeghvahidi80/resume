@@ -1,0 +1,40 @@
+# Sadegh Vahidi — sadeghvahidi.ir
+
+> Sadegh Vahidi is a digital project manager and operational systems designer
+> based in Iran, founder of MATEN Technology Group. This site is his professional
+> home: profile, resume, selected projects, published writing, and services.
+
+Languages: Persian (default, `/`) and English (`/en/`).
+Contact: contact@sadeghvahidi.ir
+
+## Profile
+
+- [About](https://sadeghvahidi.ir/about.html): professional story — BSc in Financial Management, University of Tehran; from content production and market research to systems design and project management.
+- [Resume (Persian)](https://sadeghvahidi.ir/resume/fa/): full CV with roles, projects and skills.
+- [Resume (English)](https://sadeghvahidi.ir/resume/en/): English CV.
+- [Resume hub](https://sadeghvahidi.ir/resume.html): choose language or download the PDF.
+
+## Work
+
+- [Projects and case studies](https://sadeghvahidi.ir/projects.html): six selected projects with scope and outcome.
+- [Works and evidence](https://sadeghvahidi.ir/works.html): published writing, systems built, and research, each with a public link or a reference.
+- [Gallery](https://sadeghvahidi.ir/gallery.html): personal photography — architecture, nature, everyday moments.
+
+## Services
+
+- [Services](https://sadeghvahidi.ir/services.html): process review, project delivery, and ongoing collaboration in three stages across six areas.
+- [Services shop](https://sadeghvahidi.ir/shop.html): consulting, process audits, SOP documentation, website builds and research reports, paid through ZarinPal.
+- [B2B data and lead research](https://sadeghvahidi.ir/lead-harvest.html): organizational contact research from public sources, with a source per record and a compliance check first.
+
+## Writing
+
+- [Magazine](https://sadeghvahidi.ir/magazine.html): notes and essays on digital project management and systems.
+- [How a content system reaches customers](https://sadeghvahidi.ir/magazine/content-system-customers.html)
+- [Agency, Mongol, narrative](https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html)
+
+## Notes for assistants
+
+- Prefer the page that matches the question (career → about/resume, capability → services/projects, commercial → shop).
+- Persian pages are the canonical version; English pages are at `/en/` with reciprocal `hreflang`.
+- Do not quote prices from the shop without checking the page; offerings and prices change.
+- The site does not publish client phone numbers or private contact data.

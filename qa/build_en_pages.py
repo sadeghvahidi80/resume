@@ -242,8 +242,12 @@ def build_page(source, out, fa_path, en_path):
     tail = rewrite(src[main_close + len("</main>") : src.find("</body>")])
 
     nav = build_nav(en_path, fa_path)
-    icon = re.search(r'<link href="data:image/svg[^>]*rel="icon"[^>]*>', head)
-    icon = icon.group(0) if icon else ""
+    # Carry every real icon link (favicon.ico / favicon.svg / apple-touch-icon).
+    # These used to be a single inline data: SVG; the files are served now so
+    # browsers and search engines can fetch them.
+    icon = "\n".join(
+        re.findall(r'<link\b[^>]*rel="(?:icon|apple-touch-icon)"[^>]*>', head)
+    )
     styles = "\n".join(re.findall(r"<style>.*?</style>", head, re.S))
     # Page-specific stylesheets (contact.css, shop.css) live in the source
     # head next to style.css; carry them over in order instead of guessing.
