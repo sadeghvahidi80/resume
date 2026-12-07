@@ -44,6 +44,19 @@ PAGES = [
     ),
 ]
 
+# The homepage LCP element is the hero portrait, and style.css blocks rendering,
+# so the browser discovers the image only after CSS. A matching preload lets the
+# fetch start immediately. Kept here (not hand-added) so the generated /en/ page
+# stays identical to qa/build_en_pages.py output.
+PRELOAD = {
+    "en/index.html": (
+        '<link as="image" fetchpriority="high" href="/assets/resume-img-600.webp" '
+        'imagesizes="(max-width: 640px) 240px, 300px" '
+        'imagesrcset="/assets/resume-img-600.webp 600w, '
+        '/assets/resume-img-e499f4171516.webp 1254w" rel="preload"/>'
+    ),
+}
+
 ATTR = re.compile(r'([a-zA-Z:_-]+)="([^"]*)"')
 PAGE_FILE = r"(index|about|contact|gallery|lead-harvest|magazine|projects|services|shop|works|resume)\.html"
 
@@ -288,7 +301,7 @@ def build_page(source, out, fa_path, en_path):
 <html data-default-locale="en" data-lang-locked="en" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
-<link href="/assets/fonts/vazirmatn-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
+<link href="/assets/fonts/vazirmatn-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>{preload}
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
@@ -323,8 +336,12 @@ def build_page(source, out, fa_path, en_path):
 </body>
 </html>
 """.format(
-        title=title,
-        desc=desc,
+        # Escape only for HTML positions: the JSON-LD above is built from
+        # `plain` / `plain_desc`, where a raw & must stay raw because entities
+        # are not decoded inside application/ld+json.
+        title=htmllib.escape(title, quote=False).replace('"', "&quot;"),
+        desc=htmllib.escape(desc, quote=False).replace('"', "&quot;"),
+        preload=("\n" + PRELOAD[out]) if out in PRELOAD else "",
         en_url=en_url,
         fa_url=fa_url,
         og_type=og_type,
