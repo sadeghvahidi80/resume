@@ -35,3 +35,14 @@
   - موارد لاتین باقی‌مانده عمدی‌اند: URL، ایمیل، مدل/کد فنی (A54، 4013، Muller 1418، APA 6th) و نام ابزارها.
 - شاهد: `C:\Users\pro\AppData\Local\Temp\opencode\sv-content\wp10-{before,after}-{1440,390}.png`؛ `scrollWidth === innerWidth`؛ `qa/tag_balance.py` سبز.
 
+## WP6 — تماس: تعهد پاسخ، NDA و رضایت
+- تاریخ: ۹ دسامبر ۲۰۲۶
+- فایل‌ها: `contact.html`, `assets/contact.css`, `assets/contact.js`
+- خلاصه:
+  - SLA در هیرو: «حداکثر ۱ روز کاری، شنبه–چهارشنبه ۹–۱۸ تهران» + جملهٔ NDA.
+  - «بعد از ارسال» در سه گام بالای فرم.
+  - چک‌باکس رضایت اجباری با اعتبارسنجی JS؛ فیلد `consent` به Payload اضافه شد.
+  - `contact.css` فقط برای اندازهٔ ۲۰×۲۰ چک‌باکس سه قاعدهٔ محدود گرفت (D10).
+  - Endpoint، Honeypot، Timestamp و ساختار بقیهٔ فیلدها دست‌نخورده.
+- شاهد: تست Playwright: پیام خطای فیلد، پیام «کادر رضایت»، ارسال موفق با Payload شامل `consent:'yes'`، ریست شدن چک‌باکس؛ `scrollWidth === innerWidth`؛ `node --check` سبز؛ `qa/tag_balance.py` سبز. اسکرین‌شات: `wp6-{before,after}-{1440,390}.png`.
+
