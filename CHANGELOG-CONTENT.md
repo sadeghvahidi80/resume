@@ -23,3 +23,15 @@
   - عنوان، توضیح متا، OG و توییتر با وعدهٔ جدید هم‌راستا شد.
 - شاهد: `C:\Users\pro\AppData\Local\Temp\opencode\sv-content\wp1-{before,after}-{1440,390}.png`؛ `scrollWidth === innerWidth` در ۳۹۰/۷۶۸/۱۴۴۰؛ `qa/tag_balance.py` سبز.
 
+## WP10 — ارقام فارسی و یکدستی اصطلاح‌ها
+- تاریخ: ۹ دسامبر ۲۰۲۶
+- فایل‌ها: `contact.html`, `index.html`, `about.html`, `projects.html`, `works.html`, `services.html`, `shop.html`, `gallery.html`, `magazine.html`, `lead-harvest.html`, `resume/fa/index.html`
+- خلاصه:
+  - شماره‌های نمایشی تماس و «مسیرهای جایگزین» با ارقام فارسی؛ `tel:` لاتین ماند.
+  - سال کاپی‌رایت در همهٔ صفحه‌های فارسی ۲۰۲۶؛ نام برند در فوتر صفحه‌های ناهمگون به «صادق وحیدی» یکدست شد؛ «تمام حقوق» به «تمامی حقوق».
+  - «responsive» → «واکنش‌گرا» و «SEO فنی» → «سئوی فنی» در پروژه‌ها و رزومهٔ فارسی.
+  - شماره‌های نمونه‌کار رزومه (۰۱–۰۴) و «آنالیتیکس ۴» فارسی شد.
+  - نام برند «نسیبه‌گل» به «نسیبا گل» در صفحهٔ اصلی و آثار اصلاح شد.
+  - موارد لاتین باقی‌مانده عمدی‌اند: URL، ایمیل، مدل/کد فنی (A54، 4013، Muller 1418، APA 6th) و نام ابزارها.
+- شاهد: `C:\Users\pro\AppData\Local\Temp\opencode\sv-content\wp10-{before,after}-{1440,390}.png`؛ `scrollWidth === innerWidth`؛ `qa/tag_balance.py` سبز.
+
