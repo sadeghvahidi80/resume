@@ -71,7 +71,12 @@ section{padding:7rem 3rem;position:relative;z-index:1}
 
 
 
-:is(#hero,#en-hero){min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 5rem;overflow:hidden}
+/* P0-1 (2026-12-09): only the home hero fills the viewport. Inner pages
+   (about/projects/services/gallery) hug their content so the first screen
+   is not a mostly empty band. :has() degrades gracefully: if unsupported,
+   the home hero simply uses the inner-page rhythm. */
+:is(#hero,#en-hero){min-height:0;display:flex;flex-direction:column;justify-content:center;padding:7rem 3rem 3.5rem;overflow:hidden}
+:is(#hero,#en-hero):has(.hero-layout){min-height:100vh;padding:8rem 3rem 5rem}
 
 .hero-bg{position:absolute;bottom:-3rem;left:-2rem;font-size:clamp(7rem,20vw,22rem);font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(200,164,74,.05);white-space:nowrap;pointer-events:none;user-select:none;line-height:1;letter-spacing:-.04em;z-index:0}
 
@@ -430,8 +435,10 @@ footer{padding:1.7rem 3rem;display:flex;justify-content:space-between;align-item
   .hero-eye{font-size:clamp(.85rem,3vw,1.1rem)}
 
   /* ISS-07: on phones the hero hugs its content instead of a full viewport,
-     so the page title lands in the first ~120px and real content follows. */
-  :is(#hero,#en-hero){min-height:auto;justify-content:flex-start;padding:5rem 1.2rem 3rem}
+     so the page title lands in the first ~120px and real content follows.
+     P0-1: inner pages start below the 79px fixed header (6rem top). */
+  :is(#hero,#en-hero){min-height:auto;justify-content:flex-start;padding:6rem 1.4rem 3rem}
+  :is(#hero,#en-hero):has(.hero-layout){padding:5rem 1.2rem 3rem}
 
   section{padding:3.5rem 1.2rem}
 
@@ -451,7 +458,7 @@ footer{padding:1.7rem 3rem;display:flex;justify-content:space-between;align-item
 
   .hero-h1{font-size:1.8rem}
 
-  :is(#hero,#en-hero){padding:4.5rem 1rem 2.5rem}
+  :is(#hero,#en-hero){padding:6rem 1rem 2.5rem}
 
   section{padding:3rem 1rem}
 
@@ -465,7 +472,7 @@ footer{padding:1.7rem 3rem;display:flex;justify-content:space-between;align-item
 
 @media(max-width:360px){
 
-  :is(#hero,#en-hero){padding:4rem .8rem 2rem}
+  :is(#hero,#en-hero){padding:6rem .8rem 2rem}
 
   section{padding:2.5rem .8rem}
 
