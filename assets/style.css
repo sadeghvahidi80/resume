@@ -737,7 +737,22 @@ html[lang="fa"] .proj-tag,
 html[lang="fa"] .proj-role,
 html[lang="fa"] .cluster-label,
 html[lang="fa"] .edu-date,
-html[lang="fa"] .card-post .meta {
+html[lang="fa"] .card-post .meta,
+html[lang="fa"] .nav-menu-toggle,
+html[lang="fa"] .cap-badge,
+html[lang="fa"] .case-detail dt,
+html[lang="fa"] .ft-links a,
+html[lang="fa"] .mag-card-meta,
+html[lang="fa"] .gal-ph-t,
+html[lang="fa"] .btn-primary,
+html[lang="fa"] .btn-secondary,
+html[lang="fa"] .btn,
+html[lang="fa"] .btn-meta,
+html[lang="fa"] .tag,
+html[lang="fa"] .step-num,
+html[lang="fa"] .resume-dl-label,
+html[lang="fa"] .cf-field label,
+html[lang="fa"] .svc-more>summary {
   letter-spacing: 0;
 }
 html[lang="en"] body{direction:ltr;text-align:left}

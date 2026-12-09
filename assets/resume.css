@@ -861,6 +861,19 @@ footer{background:#031F44;border-top-color:rgba(195,158,75,.24)}
 
 
 
+/* P0-3 (2026-12-09): Persian is a connected script; positive tracking breaks
+   the joins. Labels and buttons drop to normal tracking on the fa resume only;
+   every other locale keeps its design. */
+html[lang="fa"] :is(.nav-menu-toggle,.cap-badge,.case-detail dt,.ft-links a,
+.ft-link,.mag-card-meta,.gal-ph-t,.step-num,.resume-dl-label,.btn-meta,.btn,
+.btn-primary,.btn-secondary,.ccta,.tag,.case-tag,.language-toggle,.sec-label,
+.ft-id,.ft-copy,.exp-label,.exp-date,.exp-co,.exp-group-header,.hero-eye,
+.cf-field label,.svc-more>summary,.tools-label,.research-meta,.combined-date,
+.combined-section-title,.cluster-label,.stat-l,.contact-pre,.edu-date,
+.archive-hint,.proj-tag,.proj-role,.proj-upd,.nav-links a){
+  letter-spacing:0;
+}
+
 /* Restored MATEN layout: preserve the original visual language while adding language support. */
 .resume-language.lang-en{display:none;direction:ltr;text-align:left}
 body.is-en .resume-language.lang-fa{display:none!important}
