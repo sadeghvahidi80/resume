@@ -46,3 +46,17 @@
   - Endpoint، Honeypot، Timestamp و ساختار بقیهٔ فیلدها دست‌نخورده.
 - شاهد: تست Playwright: پیام خطای فیلد، پیام «کادر رضایت»، ارسال موفق با Payload شامل `consent:'yes'`، ریست شدن چک‌باکس؛ `scrollWidth === innerWidth`؛ `node --check` سبز؛ `qa/tag_balance.py` سبز. اسکرین‌شات: `wp6-{before,after}-{1440,390}.png`.
 
+## WP4 — فروشگاه: پیش‌نمایش «به‌زودی» بدون پرداخت
+- تاریخ: ۹ دسامبر ۲۰۲۶
+- فایل‌ها: `shop.html`, `services.html`, `sitemap.xml`, `index.html`, `about.html`, `contact.html`, `gallery.html`, `lead-harvest.html`, `magazine.html`, `projects.html`, `works.html`, `404.html`, `resume.html`, `magazine/agency-mongol-narrative.html`, `magazine/content-system-customers.html`, `resume/fa/index.html`, `resume/en/index.html`, `qa/en_src/shop.html`, `qa/build_en_pages.py`, `en/shop.html`
+- خلاصه:
+  - لینک «فروشگاه» از منو و فوتر همهٔ صفحه‌های فارسی حذف شد؛ در `shop.html` هم لینک منو/فوتر با `aria-current` برداشته شد.
+  - «خدمات» در `resume/fa` به `/services.html` و «Services» در `resume/en` به `/en/services.html` وصل شد (قبلاً هر دو به فروشگاه می‌رفتند).
+  - `shop.html`: عنوان/توضیح/OG/توییتر «به‌زودی»؛ `robots` به `noindex, nofollow`؛ اسکیمای `CollectionPage` حذف؛ هیرو «فروشگاه در حال آماده‌سازی» با CTA «درخواست خدمت».
+  - پنج دکمهٔ «خرید و پرداخت» به «درخواست این خدمت» (لینک فرم تماس) تبدیل شد؛ دیالوگ پرداخت، نوار وضعیت sandbox، `noscript` خرید و اسکریپت `assets/shop.js` از صفحه حذف شدند. تعرفه به «تعرفهٔ راهنما» تغییر کرد.
+  - «روند خرید» → «روند درخواست»؛ FAQ از «پیش از پرداخت» به «پیش از درخواست» با پاسخ «خرید آنلاین فعال نیست».
+  - `services.html`: ادعای «خرید آنلاین» و ارجاع به درگاه زرین‌پال از متن مرئی و JSON-LD حذف شد.
+  - `sitemap.xml`: هر دو ورودی `shop.html` و `en/shop.html` حذف شد.
+  - EN: `qa/en_src/shop.html` به نسخهٔ coming-soon بازنویسی و `en/shop.html` فقط از همان منبع بازتولید شد؛ `qa/build_en_pages.py` مجموعهٔ `NOINDEX` گرفت. منوی EN عمداً دست‌نخورده ماند (D8).
+- شاهد: `wp4-{before,after}-{1440,390}.png`؛ `scrollWidth === innerWidth` در ۱۴۴۰/۳۹۰؛ `qa/tag_balance.py` سبز؛ فروشگاه: ۰ `[data-buy]`، ۰ دیالوگ، `robots=noindex, nofollow`، `lang=fa dir=rtl`؛ ۹ لینک منو و ۸ لینک فوتر بدون فروشگاه.
+
