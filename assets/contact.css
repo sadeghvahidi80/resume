@@ -14,7 +14,7 @@
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem}
 .contact-actions .ccta{letter-spacing:.06em}
 .contact-actions .ccta-secondary{background:transparent;color:var(--gold);border:1px solid var(--gold-border)}
-.contact-actions .ccta-secondary:hover{background:var(--gold-dim);color:var(--gold-light);transform:translateY(-1px);box-shadow:none}
+.contact-actions .ccta-secondary:hover{background:var(--gold-dim);color:var(--gold-light);box-shadow:none}
 
 /* Form keeps the same 740px column and heading rhythm as the contact block */
 .contact-form-inner{max-width:740px;margin:0 auto}
