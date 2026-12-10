@@ -46,8 +46,8 @@ for name in pages:
     check(
         nav_blk is not None
         and "gallery.html" in nav_blk.group(1)
-        and "shop.html" in nav_blk.group(1),
-        "%s: menu carries shop and gallery links" % name,
+        and "shop.html" not in nav_blk.group(1),
+        "%s: menu carries gallery but not shop links" % name,
     )
     for m in re.finditer(
         r'<script type="application/ld\+json">(.*?)</script>', t, re.S
