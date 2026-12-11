@@ -14,7 +14,7 @@
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.8rem}
 .contact-actions .ccta{letter-spacing:.06em}
 .contact-actions .ccta-secondary{background:transparent;color:var(--gold);border:1px solid var(--gold-border)}
-.contact-actions .ccta-secondary:hover{background:var(--gold-dim);color:var(--gold-light);transform:translateY(-1px);box-shadow:none}
+.contact-actions .ccta-secondary:hover{background:var(--gold-dim);color:var(--gold-light);box-shadow:none}
 
 /* Form keeps the same 740px column and heading rhythm as the contact block */
 .contact-form-inner{max-width:740px;margin:0 auto}
@@ -101,6 +101,29 @@ html[lang="en"] .contact-links .clink{text-align:left}
 }
 .contact-form-inner .cf-msg{margin-top:.8rem;text-align:start}
 .contact-form-inner .cf-fallback{margin-top:.8rem;font-size:.85rem;line-height:1.9;text-align:start}
+
+/* WP6: consent checkbox — scoped override so the shared field rules don't stretch it */
+.contact-form-inner .cf-consent{display:flex;align-items:flex-start;gap:.65rem}
+.contact-form-inner .cf-consent input[type="checkbox"]{
+  appearance:auto;
+  width:20px;
+  height:20px;
+  min-height:0;
+  margin:.35rem 0 0;
+  padding:0;
+  flex:0 0 auto;
+  accent-color:var(--gold);
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+.contact-form-inner .cf-consent label{
+  margin:0;
+  font-size:.8rem;
+  line-height:1.9;
+  color:var(--muted);
+  cursor:pointer;
+}
 
 /* Anchor jumps land below the fixed header */
 #form{scroll-margin-top:6rem}

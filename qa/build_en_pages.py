@@ -57,6 +57,10 @@ PRELOAD = {
     ),
 }
 
+# Pages that intentionally stay out of search results. The shop is a
+# coming-soon preview until the payment gateway is live.
+NOINDEX = {"en/shop.html"}
+
 ATTR = re.compile(r'([a-zA-Z:_-]+)="([^"]*)"')
 PAGE_FILE = r"(index|about|contact|gallery|lead-harvest|magazine|projects|services|shop|works|resume)\.html"
 
@@ -306,7 +310,7 @@ def build_page(source, out, fa_path, en_path):
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
 <meta content="Sadegh Vahidi" name="author"/>
-<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="{robots}" name="robots"/>
 <link href="{en_url}" rel="canonical"/>
 <link href="{fa_url}" hreflang="fa" rel="alternate"/>
 <link href="{en_url}" hreflang="en" rel="alternate"/>
@@ -344,6 +348,11 @@ def build_page(source, out, fa_path, en_path):
         preload=("\n" + PRELOAD[out]) if out in PRELOAD else "",
         en_url=en_url,
         fa_url=fa_url,
+        robots=(
+            "noindex, nofollow"
+            if out in NOINDEX
+            else "index, follow, max-image-preview:large"
+        ),
         og_type=og_type,
         icon=icon,
         sheets=sheets,
