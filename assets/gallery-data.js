@@ -8,6 +8,6 @@ window.GALLERY_DATA = [
   { "id": 7, "ratio": "gal-r34", "src": "assets/gallery/gallery-07.webp", "w": 1050, "h": 1400, "caption_fa": "منظرهٔ فرودگاه", "caption_en": "Airport view" },
   { "id": 8, "ratio": "gal-r34", "src": "assets/gallery/gallery-08.webp", "w": 1050, "h": 1400, "caption_fa": "درب و کتیبه", "caption_en": "Door and inscription" },
   { "id": 9, "ratio": "gal-r34", "src": "assets/gallery/gallery-09.webp", "w": 1050, "h": 1400, "caption_fa": "ورودی ساختمان", "caption_en": "Building entrance" },
-  { "id": 10, "ratio": "gal-r23", "src": "assets/gallery/gallery-10.webp", "w": 720, "h": 1280, "caption_fa": "درخت در دشت", "caption_en": "Tree in dry land" },
-  { "id": 11, "ratio": "gal-r23", "src": "assets/gallery/gallery-11.webp", "w": 720, "h": 1280, "caption_fa": "گردباد خاک", "caption_en": "Dust devil" }
+  { "id": 10, "ratio": "gal-r916", "src": "assets/gallery/gallery-10.webp", "w": 720, "h": 1280, "caption_fa": "درخت در دشت", "caption_en": "Tree in dry land" },
+  { "id": 11, "ratio": "gal-r916", "src": "assets/gallery/gallery-11.webp", "w": 720, "h": 1280, "caption_fa": "گردباد خاک", "caption_en": "Dust devil" }
 ];

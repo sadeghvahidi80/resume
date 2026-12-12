@@ -40,9 +40,10 @@
       );
       var img = document.createElement("img");
       img.className = "gal-img";
-      // Gallery data lists site-root paths ("assets/gallery/..."); resolve
-      // them against the origin so the English pages under /en/ work too.
-      img.src = new URL(p.src, "/").pathname;
+      // Gallery data lists site-root paths ("assets/gallery/..."); prefix the
+      // root so the English pages under /en/ resolve them too. (new URL(...,
+      // "/") throws in Chromium: a URL base must be absolute.)
+      img.src = "/" + p.src.replace(/^\/+/, "");
       img.alt = caption;
       img.loading = "lazy";
       img.decoding = "async";

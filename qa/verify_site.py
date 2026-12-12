@@ -82,7 +82,8 @@ check(
 ix = read("index.html")
 ix_en = read_en("index.html")
 check(
-    "محصولات و سامانه‌های توسعه‌یافته: ماتن · روان‌یار · کرابی" in ix,
+    "محصولات و سامانه‌های توسعه‌یافته: ماتن · روان‌یار · کرابی" in ix
+    or "سامانهٔ طراحی و توسعه‌یافته: کرابی · روان‌یار · ماتن" in ix,
     "index: products named (fa)",
 )
 check(
@@ -420,9 +421,14 @@ check("Disallow: /demos/" in rb, "robots: demos disallowed")
 
 sm = read("sitemap.xml")
 urls = re.findall(r"<loc>([^<]+)</loc>", sm)
-check(len(urls) == 25, "sitemap: 25 urls (got %d)" % len(urls))
+check(len(urls) == 23, "sitemap: 23 urls (got %d)" % len(urls))
 check(any(u.endswith("/gallery.html") for u in urls), "sitemap: gallery listed")
-check("https://sadeghvahidi.ir/shop.html" in urls, "sitemap: shop listed")
+# 93f7655 turned shop into a noindex coming-soon preview and dropped it here.
+check(
+    "https://sadeghvahidi.ir/shop.html" not in urls
+    and "https://sadeghvahidi.ir/en/shop.html" not in urls,
+    "sitemap: noindex shop preview kept out",
+)
 check(
     "https://sadeghvahidi.ir/lead-harvest.html" in urls,
     "sitemap: standalone data page listed",
@@ -441,28 +447,20 @@ check(
     "sitemap: ensaf essay listed",
 )
 lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", sm)
-check(len(lastmods) == 25, "sitemap: 25 lastmod values (got %d)" % len(lastmods))
+check(len(lastmods) == 23, "sitemap: 23 lastmod values (got %d)" % len(lastmods))
 check(
     all(len(d) == 10 and d[4] == "-" for d in lastmods),
     "sitemap: lastmod is ISO date",
 )
 check(
-    set(lastmods)
-    <= {
-        "2026-11-15",
-        "2026-11-22",
-        "2026-11-25",
-        "2026-11-27",
-        "2026-11-28",
-        "2026-12-01",
-    }
-    and min(lastmods) >= "2026-11-15",
-    "sitemap: lastmod values current, not stale (got %s)" % sorted(set(lastmods)),
+    set(lastmods) == {"2026-12-12"},
+    "sitemap: every page carries the 2026-12-12 release date (got %s)"
+    % sorted(set(lastmods)),
 )
 
-# --- 2026-12-01: the single-language release rewrote every public page except
-# the two live resume editions, which keep the date of their last change. ----
-_edited = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-12-01</lastmod>", sm)
+# --- 2026-12-12: the accessibility + footer release touched every public page,
+# including the two live resume editions, so they all share the release date. --
+_edited = re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>2026-12-12</lastmod>", sm)
 check(
     sorted(_edited)
     == [
@@ -477,7 +475,6 @@ check(
         "https://sadeghvahidi.ir/en/magazine.html",
         "https://sadeghvahidi.ir/en/projects.html",
         "https://sadeghvahidi.ir/en/services.html",
-        "https://sadeghvahidi.ir/en/shop.html",
         "https://sadeghvahidi.ir/en/works.html",
         "https://sadeghvahidi.ir/gallery.html",
         "https://sadeghvahidi.ir/lead-harvest.html",
@@ -486,23 +483,20 @@ check(
         "https://sadeghvahidi.ir/magazine/content-system-customers.html",
         "https://sadeghvahidi.ir/projects.html",
         "https://sadeghvahidi.ir/resume.html",
-        "https://sadeghvahidi.ir/services.html",
-        "https://sadeghvahidi.ir/shop.html",
-        "https://sadeghvahidi.ir/works.html",
-    ],
-    "sitemap: only the single-language pages carry the 2026-12-01 lastmod (got %s)"
-    % (_edited,),
-)
-
-# --- ISS-13: seven machine-translated editions retired, not deleted. -------
-_retired = re.findall(r"<loc>([^<]+)</loc><lastmod>2026-11-28</lastmod>", sm)
-check(
-    sorted(_retired)
-    == [
         "https://sadeghvahidi.ir/resume/en/",
         "https://sadeghvahidi.ir/resume/fa/",
+        "https://sadeghvahidi.ir/services.html",
+        "https://sadeghvahidi.ir/works.html",
     ],
-    "sitemap: live resume editions keep the 2026-11-28 lastmod (got %s)" % (_retired,),
+    "sitemap: every page carries the current lastmod (got %s)" % (_edited,),
+)
+
+# --- ISS-13: the two live resume editions stay the English/Persian entry ----
+_resume_dates = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sm))
+check(
+    _resume_dates.get("https://sadeghvahidi.ir/resume/fa/") == "2026-12-12"
+    and _resume_dates.get("https://sadeghvahidi.ir/resume/en/") == "2026-12-12",
+    "sitemap: live resume editions carry the 2026-12-12 release date",
 )
 
 for _lang in ("ar", "de", "es", "fr", "it", "ru", "zh"):
@@ -1060,8 +1054,8 @@ check("مسیر حرفه‌ای <em>منتخب</em>" in ab, "about: selected car
 check("باور من به سیستم‌سازی" in ab, "about: quote labelled as personal view (fa)")
 check("My belief about systems" in ab_en, "about: quote labelled as personal view (en)")
 check(
-    "همکاری حرفه‌ای با بیش از ۷ سازمان و برند" in ab,
-    "about: 7+ collaboration wording (fa)",
+    "همکاری با سازمان‌ها و برندهای متعدد" in ab and "بیش از ۷ سازمان" not in ab,
+    "about: collaboration wording stays verified (no numeric claim) (fa)",
 )
 check(
     "Founder & CEO" not in ab
