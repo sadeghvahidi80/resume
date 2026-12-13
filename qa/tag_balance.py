@@ -15,6 +15,7 @@ FILES = (
         "gallery.html",
         "index.html",
         "magazine.html",
+        "magazine/anthropic-risk-update-2026.html",
         "magazine/agency-mongol-narrative.html",
         "magazine/content-system-customers.html",
         "projects.html",

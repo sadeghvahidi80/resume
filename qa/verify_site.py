@@ -275,6 +275,7 @@ for name in (
     "resume.html",
     "services.html",
     "works.html",
+    "magazine/anthropic-risk-update-2026.html",
     "magazine/content-system-customers.html",
     "magazine/agency-mongol-narrative.html",
 ):
@@ -421,7 +422,7 @@ check("Disallow: /demos/" in rb, "robots: demos disallowed")
 
 sm = read("sitemap.xml")
 urls = re.findall(r"<loc>([^<]+)</loc>", sm)
-check(len(urls) == 23, "sitemap: 23 urls (got %d)" % len(urls))
+check(len(urls) == 24, "sitemap: 24 urls (got %d)" % len(urls))
 check(any(u.endswith("/gallery.html") for u in urls), "sitemap: gallery listed")
 # 93f7655 turned shop into a noindex coming-soon preview and dropped it here.
 check(
@@ -439,6 +440,10 @@ check(
     "sitemap: magazine listed",
 )
 check(
+    "https://sadeghvahidi.ir/magazine/anthropic-risk-update-2026.html" in urls,
+    "sitemap: Anthropic risk update listed",
+)
+check(
     "https://sadeghvahidi.ir/magazine/content-system-customers.html" in urls,
     "sitemap: article listed",
 )
@@ -447,14 +452,14 @@ check(
     "sitemap: ensaf essay listed",
 )
 lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", sm)
-check(len(lastmods) == 23, "sitemap: 23 lastmod values (got %d)" % len(lastmods))
+check(len(lastmods) == 24, "sitemap: 24 lastmod values (got %d)" % len(lastmods))
 check(
     all(len(d) == 10 and d[4] == "-" for d in lastmods),
     "sitemap: lastmod is ISO date",
 )
 check(
-    set(lastmods) == {"2026-12-12"},
-    "sitemap: every page carries the 2026-12-12 release date (got %s)"
+    set(lastmods) == {"2026-12-12", "2026-12-13"},
+    "sitemap: release dates are 2026-12-12 and the new 2026-12-13 article (got %s)"
     % sorted(set(lastmods)),
 )
 
@@ -489,6 +494,13 @@ check(
         "https://sadeghvahidi.ir/works.html",
     ],
     "sitemap: every page carries the current lastmod (got %s)" % (_edited,),
+)
+
+_new_dates = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sm))
+check(
+    _new_dates.get("https://sadeghvahidi.ir/magazine/anthropic-risk-update-2026.html")
+    == "2026-12-13",
+    "sitemap: Anthropic risk update carries its own 2026-12-13 date",
 )
 
 # --- ISS-13: the two live resume editions stay the English/Persian entry ----
@@ -657,15 +669,16 @@ check(
         for i in _mg_ld[0]["mainEntity"].get("itemListElement", [])
     ]
     == [
-        (1, "https://sadeghvahidi.ir/magazine/content-system-customers.html"),
-        (2, "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html"),
+        (1, "https://sadeghvahidi.ir/magazine/anthropic-risk-update-2026.html"),
+        (2, "https://sadeghvahidi.ir/magazine/content-system-customers.html"),
+        (3, "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html"),
     ],
-    "magazine: ItemList carries both articles in date order",
+    "magazine: ItemList carries all three articles in date order",
 )
 check(
-    mg.count('class="mag-card"') == 2
-    and read_en("magazine.html").count('class="mag-card"') == 2,
-    "magazine: 2 cards per language (got %d fa / %d en)"
+    mg.count('class="mag-card"') == 3
+    and read_en("magazine.html").count('class="mag-card"') == 3,
+    "magazine: 3 cards per language (got %d fa / %d en)"
     % (
         mg.count('class="mag-card"'),
         read_en("magazine.html").count('class="mag-card"'),
@@ -816,6 +829,64 @@ if os.path.exists(ENS):
     check(
         ens.count('href="http://sadeghvahidi.ir') == 0,
         "ensaf essay: no http:// absolute URLs",
+    )
+
+# --- 2026-12-13: Persian translation/reading of Anthropic's Dec 10 risk update
+RISK = os.path.join(S, "magazine", "anthropic-risk-update-2026.html")
+check(os.path.exists(RISK), "risk update: file exists")
+if os.path.exists(RISK):
+    risk = io.open(RISK, encoding="utf-8").read()
+    check(risk.count("<h1") == 1, "risk update: one h1")
+    check(
+        risk.count(
+            '<link href="https://sadeghvahidi.ir/magazine/anthropic-risk-update-2026.html" rel="canonical"/>'
+        )
+        == 1,
+        "risk update: canonical is the local page",
+    )
+    check('content="index, follow"' in risk, "risk update: indexable")
+    check(risk.count("application/ld+json") == 1, "risk update: one JSON-LD block")
+    _r = ld_blocks(risk)
+    try:
+        _rd = _r[0] if _r else {}
+        check(_rd.get("@type") == "Article", "risk update: JSON-LD is Article")
+        check(_rd.get("datePublished") == "2026-12-13", "risk update: published date")
+        check(_rd.get("inLanguage") == "fa-IR", "risk update: language fa-IR")
+        check(
+            _rd.get("author", {}).get("name") == "صادق وحیدی",
+            "risk update: author is Sadegh",
+        )
+    except Exception as e:
+        check(False, "risk update: JSON-LD parses (%s)" % e)
+    check(
+        '<time datetime="2026-12-13">۲۲ آذر ۱۴۰۵</time>' in risk,
+        "risk update: visible Persian date matches datePublished",
+    )
+    for _src in (
+        "https://www.anthropic.com/news/risk-report-updates",
+        "https://www.anthropic.com/dec-2026-alignment-risk-update",
+        "https://www.anthropic.com/dec-2026-aird-risk-update",
+        "https://www.anthropic.com/aug-2026-risk-report",
+    ):
+        check(_src in risk, "risk update: source link %s" % _src)
+    check(
+        "ترجمهٔ رسمی" in risk and "۱۰ دسامبر ۲۰۲۶" in risk,
+        "risk update: official-translation disclaimer + source date",
+    )
+    check("«نامعین»" in risk, "risk update: uncertain translated as نامعین")
+    check(
+        risk.count("signature-sadegh-vahidi.webp") == 1
+        and "signature-sadegh-vahidi.jpg" not in risk,
+        "risk update: signature webp only",
+    )
+    check("09153753859" in risk, "risk update: phone number present")
+    check(
+        risk.count('class="article"') == 1 and 'dir="rtl" lang="fa"' in risk,
+        "risk update: RTL article container",
+    )
+    check(
+        risk.count('href="http://sadeghvahidi.ir') == 0,
+        "risk update: no http:// absolute URLs",
     )
 
 # leadership truth: Delshad Music is the only people-leadership role
