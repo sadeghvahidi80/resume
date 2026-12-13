@@ -503,6 +503,20 @@ check(
     "sitemap: Anthropic risk update carries its own 2026-12-13 date",
 )
 
+# --- audit 2026-12-13 (P2-8): the English ItemList names Persian articles ----
+_en_mag_ld = re.findall(
+    r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+    read("en/magazine.html"),
+    re.S,
+)
+_en_mag_items = [b for b in _en_mag_ld if '"ItemList"' in b]
+check(
+    len(_en_mag_items) == 1
+    and _en_mag_items[0].count('"inLanguage":"fa"') == 3
+    and not re.search(r'"name":"[\u0600-\u06FF]', _en_mag_items[0]),
+    "en/magazine: ItemList names are English and mark each article as Persian",
+)
+
 # --- ISS-13: the two live resume editions stay the English/Persian entry ----
 _resume_dates = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", sm))
 check(

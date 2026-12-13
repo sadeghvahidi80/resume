@@ -187,6 +187,16 @@ def build_nav(en_path, fa_path):
     )
 
 
+# Article titles for the English ItemList. The cards deliberately show the
+# Persian headline with an "Article in Persian" label; the structured data is
+# read by machines, so it names each article in English and records the
+# language of the linked document.
+ARTICLE_NAMES_EN = {
+    "anthropic-risk-update-2026": "When Anthropic Calls the Risk “Uncertain”: A Project Manager’s Reading",
+    "content-system-customers": "How Content Systems Bring Real Customers",
+    "agency-mongol-narrative": "The Agency Problem: A Hazy Mongol Narrative, the Sad Multiplication of Grandfathers, and a Few Other Things",
+}
+
 FA_TO_EN_LABELS = {
     "خانه": "Home",
     "درباره": "About",
@@ -231,6 +241,23 @@ def localized_blocks(source, head, en_url, plain, plain_desc):
             data["description"] = plain_desc
             data["url"] = en_url
             data["inLanguage"] = "en"
+            # An English page must not hand search engines Persian titles as
+            # if they were English: name the article in English and mark the
+            # linked document as Persian inside a real Article node.
+            for item in (data.get("mainEntity") or {}).get("itemListElement", []):
+                slug = os.path.splitext(
+                    item.get("url", "").rstrip("/").rsplit("/", 1)[-1]
+                )[0]
+                title = ARTICLE_NAMES_EN.get(slug)
+                if not title:
+                    continue
+                item.pop("name", None)
+                item["item"] = {
+                    "@type": "Article",
+                    "url": item["url"],
+                    "name": title,
+                    "inLanguage": "fa",
+                }
         elif kind == "Service":
             data["url"] = en_url
         elif kind == "Person" and data.get("url", "").startswith(
