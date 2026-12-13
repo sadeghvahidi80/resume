@@ -57,6 +57,10 @@ PRELOAD = {
     ),
 }
 
+# Pages that intentionally stay out of search results. The shop is a
+# coming-soon preview until the payment gateway is live.
+NOINDEX = {"en/shop.html"}
+
 ATTR = re.compile(r'([a-zA-Z:_-]+)="([^"]*)"')
 PAGE_FILE = r"(index|about|contact|gallery|lead-harvest|magazine|projects|services|shop|works|resume)\.html"
 
@@ -137,7 +141,6 @@ NAV_ITEMS = [
     ("/en/projects.html", "Projects"),
     ("/en/works.html", "Works"),
     ("/en/services.html", "Services"),
-    ("/en/shop.html", "Shop"),
     ("/en/magazine.html", "Magazine"),
     ("/en/gallery.html", "Gallery"),
     ("/en/contact.html", "Contact"),
@@ -303,10 +306,12 @@ def build_page(source, out, fa_path, en_path):
 <meta charset="utf-8"/>
 <link href="/assets/fonts/vazirmatn-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>{preload}
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+<meta content="#090909" name="theme-color"/>
+<link href="/site.webmanifest" rel="manifest"/>
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
 <meta content="Sadegh Vahidi" name="author"/>
-<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="{robots}" name="robots"/>
 <link href="{en_url}" rel="canonical"/>
 <link href="{fa_url}" hreflang="fa" rel="alternate"/>
 <link href="{en_url}" hreflang="en" rel="alternate"/>
@@ -331,7 +336,9 @@ def build_page(source, out, fa_path, en_path):
 {styles}
 </head>
 <body><a class="skip-link" href="#main">Skip to main content</a>
+<header>
 {nav}
+</header>
 <main id="main">{block}</main>{tail}
 </body>
 </html>
@@ -339,11 +346,18 @@ def build_page(source, out, fa_path, en_path):
         # Escape only for HTML positions: the JSON-LD above is built from
         # `plain` / `plain_desc`, where a raw & must stay raw because entities
         # are not decoded inside application/ld+json.
-        title=htmllib.escape(title, quote=False).replace('"', "&quot;"),
-        desc=htmllib.escape(desc, quote=False).replace('"', "&quot;"),
+        title=htmllib.escape(htmllib.unescape(title), quote=False).replace(
+            '"', "&quot;"
+        ),
+        desc=htmllib.escape(htmllib.unescape(desc), quote=False).replace('"', "&quot;"),
         preload=("\n" + PRELOAD[out]) if out in PRELOAD else "",
         en_url=en_url,
         fa_url=fa_url,
+        robots=(
+            "noindex, nofollow"
+            if out in NOINDEX
+            else "index, follow, max-image-preview:large"
+        ),
         og_type=og_type,
         icon=icon,
         sheets=sheets,

@@ -1,28 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sadeghvahidi.ir/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/resume.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/contact.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/contact.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/resume/fa/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/resume/en/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/about.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/about.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/projects.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/projects.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/services.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/services.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/shop.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/shop.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/lead-harvest.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/lead-harvest.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/works.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/works.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/gallery.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/gallery.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/magazine.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/en/magazine.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/magazine/content-system-customers.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sadeghvahidi.ir/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/about.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/about.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/projects.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/projects.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/projects.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/projects.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/services.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/services.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/services.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/services.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/contact.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/contact.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/contact.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/contact.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/works.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/works.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/works.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/works.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/works.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/works.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/works.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/gallery.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/gallery.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/lead-harvest.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/lead-harvest.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/lead-harvest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/lead-harvest.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/lead-harvest.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/lead-harvest.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/lead-harvest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/lead-harvest.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/magazine.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/magazine.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/magazine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/magazine.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/en/magazine.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/magazine.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/en/magazine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/magazine.html"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/resume/fa/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/resume/fa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/resume/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/resume/fa/"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/resume/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/resume/fa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/resume/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/resume/fa/"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/resume.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadeghvahidi.ir/resume/fa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadeghvahidi.ir/resume/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadeghvahidi.ir/resume/fa/"/>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/magazine/anthropic-risk-update-2026.html</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/magazine/content-system-customers.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
 </urlset>
