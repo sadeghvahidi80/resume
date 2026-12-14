@@ -1060,8 +1060,8 @@ html[lang="fa"] .hero-name-row{flex-direction:row-reverse}
    inline start and hide it above the viewport instead; a negative top never
    expands the scrollable area in either direction. width:max-content keeps
    the focused pill shrink-wrapped instead of stretching across the viewport. */
-a.skip-link{left:auto;right:auto;inset-inline-start:1rem;top:-6rem;width:max-content;max-width:calc(100% - 2rem);height:auto;overflow:visible;min-height:44px;display:inline-flex;align-items:center}
-a.skip-link:focus{top:1rem;width:max-content;max-width:calc(100% - 2rem)}
+a.skip-link{position:absolute;z-index:2000;left:auto;right:auto;inset-inline-start:1rem;top:-6rem;width:max-content;max-width:calc(100% - 2rem);height:auto;overflow:visible;min-height:44px;display:inline-flex;align-items:center;padding:.65rem 1.1rem;border-radius:10px;background:var(--black);color:var(--gold);font-size:.9rem;text-decoration:none}
+a.skip-link:focus{position:fixed;top:1rem;width:max-content;max-width:calc(100% - 2rem)}
 .evi-label a{color:var(--gold);text-decoration:underline;text-underline-offset:.18em}
 .evi-label a:hover,.evi-label a:focus-visible{text-decoration-thickness:2px}
 /* Prose links keep the accent colour and an underline so they never fall back
