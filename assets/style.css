@@ -943,6 +943,11 @@ html[lang="fa"] .hero-name-row{flex-direction:row-reverse}
 
 .cf-privacy{margin-top:.9rem;font-size:.78rem;color:var(--muted);line-height:1.8}
 
+/* 2026-12-13: #cf-mailto fell back to the browser blue (rgb(0,0,238), about
+   2.1:1 on #090909). Gold keeps the link in the palette and readable. */
+#cf-mailto{color:var(--gold);text-decoration-color:rgba(200,164,74,.55)}
+#cf-mailto:hover{color:var(--gold-light)}
+
 /* SERVICES-001 (2026-11-12): per-service detail fields + collaboration modes */
 .svc-meta{margin-top:1.4rem;display:grid;gap:.55rem;list-style:none;padding:0}
 .svc-meta li{font-size:.85rem;color:var(--pale);line-height:1.85;border-inline-start:2px solid rgba(200,164,74,.25);padding-inline-start:.9rem}
