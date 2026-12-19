@@ -337,7 +337,13 @@
     var now = new Date();
     try {
       clock.textContent = timeFmt.format(now);
-      if (dateEl) dateEl.textContent = dateFmt.format(now);
+      if (dateEl) {
+        var parts = {};
+        dateFmt.formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+        dateEl.textContent = en
+          ? parts.weekday + ", " + parts.day + " " + parts.month + " " + parts.year
+          : parts.weekday + " " + parts.day + " " + parts.month + " " + parts.year;
+      }
     } catch (e) { /* keep placeholders */ }
   }
   tick();
