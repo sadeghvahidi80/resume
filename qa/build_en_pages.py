@@ -29,7 +29,6 @@ EN_SRC = os.path.join(HERE, "en_src")
 PAGES = [
     ("index.html", "en/index.html", "/", "/en/"),
     ("about.html", "en/about.html", "/about.html", "/en/about.html"),
-    ("projects.html", "en/projects.html", "/projects.html", "/en/projects.html"),
     ("works.html", "en/works.html", "/works.html", "/en/works.html"),
     ("services.html", "en/services.html", "/services.html", "/en/services.html"),
     ("shop.html", "en/shop.html", "/shop.html", "/en/shop.html"),
@@ -51,7 +50,7 @@ PAGES = [
 PRELOAD = {
     "en/index.html": (
         '<link as="image" fetchpriority="high" href="/assets/resume-img-600.webp" '
-        'imagesizes="(max-width: 640px) 240px, 300px" '
+        'imagesizes="(max-width: 768px) 100vw, 60vw" '
         'imagesrcset="/assets/resume-img-600.webp 600w, '
         '/assets/resume-img-e499f4171516.webp 1254w" rel="preload"/>'
     ),
@@ -132,13 +131,13 @@ def rewrite(html):
     html = html.replace('href="/"', 'href="/en/"')
     for fa, en in LIGHTBOX_LABELS.items():
         html = html.replace('aria-label="%s"' % fa, 'aria-label="%s"' % en)
+    html = html.replace("درخواست بررسی پروژه", "Request a project review")
     return html
 
 
 NAV_ITEMS = [
     ("/en/", "Home"),
     ("/en/about.html", "About"),
-    ("/en/projects.html", "Projects"),
     ("/en/works.html", "Works"),
     ("/en/services.html", "Services"),
     ("/en/magazine.html", "Magazine"),
@@ -146,6 +145,45 @@ NAV_ITEMS = [
     ("/en/contact.html", "Contact"),
     ("/resume/en/", "Resume"),
 ]
+
+EN_FOOTER = """
+<footer class="site-footer">
+<div class="ft-main">
+<div class="ft-brand">
+<a class="ft-wordmark" href="/en/">Sadegh Vahidi</a>
+<a class="ft-mail" href="mailto:contact@sadeghvahidi.ir">contact@sadeghvahidi.ir</a>
+</div>
+<p class="ft-line">Digital project manager and operational systems designer. Tehran, Iran.</p>
+<nav class="ft-cols" aria-label="Footer links">
+<div class="ft-col">
+<h2 class="ft-col-h">Pages</h2>
+<a href="/en/">Home</a>
+<a href="/en/about.html">About</a>
+
+<a href="/en/works.html">Works</a>
+</div>
+<div class="ft-col">
+<h2 class="ft-col-h">More</h2>
+<a href="/en/services.html">Services</a>
+<a href="/en/magazine.html">Magazine</a>
+<a href="/en/gallery.html">Gallery</a>
+<a href="/resume/en/">Resume</a>
+</div>
+</nav>
+</div>
+<div class="ft-seal">
+<a class="ft-seal-link" aria-label="eNamad electronic trust seal — view the licence" href="https://trustseal.enamad.ir/?id=8855672&amp;Code=lAvtIN9YCYWivizXXxqzlW9K8AyqSF9m" target="_blank" rel="noopener" referrerpolicy="origin">
+<img alt="eNamad electronic trust certificate" decoding="async" height="136" loading="lazy" src="/assets/enamad-seal.png" width="125"/>
+</a>
+<div class="ft-seal-cap"><b>Electronic trust seal</b><span>eNamad licence — click the seal to verify</span></div>
+</div>
+<div class="ft-bottom">
+<span class="ft-copy">© 2026 Sadegh Vahidi — All rights reserved</span>
+<span class="ft-id">sadeghvahidi.ir</span>
+</div>
+<figure class="ft-signature"><img alt="Signature seal of Sadegh Vahidi — MATEN" decoding="async" height="480" loading="lazy" src="/assets/signature-seal.webp" width="480"/></figure>
+</footer>
+"""
 
 
 def read_en_block(source):
@@ -164,25 +202,43 @@ def read_en_block(source):
     return body
 
 
+DESK_NAV = [
+    ("/en/works.html", "Works"),
+    ("/en/services.html", "Services"),
+    ("/resume/en/", "Resume"),
+    ("/en/magazine.html", "Magazine"),
+    ("/en/about.html", "About"),
+    ("/en/gallery.html", "Gallery"),
+    ("/en/contact.html", "Contact"),
+]
+
+
 def build_nav(en_path, fa_path):
-    """English-only navigation, independent of the Persian source markup."""
-    links = []
+    """English hv2 pill navigation for every page (mirrors the Persian nav)."""
+    desk = []
+    for href, label in DESK_NAV:
+        current = ' aria-current="page"' if href == en_path else ""
+        desk.append('<a href="%s"%s>%s</a>' % (href, current, label))
+    panel = []
     for href, label in NAV_ITEMS:
         current = ' aria-current="page"' if href == en_path else ""
-        links.append('<a href="%s"%s>%s</a>' % (href, current, label))
+        extra = ' class="nav-menu-extra"' if href == "/resume/en/" else ""
+        panel.append('<a href="%s"%s%s>%s</a>' % (href, current, extra, label))
     return (
         '<nav id="nav" aria-label="Main navigation">\n'
         '<div class="nav-logo"><a class="wordmark" href="/en/">Sadegh Vahidi</a></div>\n'
+        '<div class="nav-links">\n' + "".join(desk) + "\n</div>\n"
         '<div class="nav-actions">\n'
         '<details class="nav-menu" id="navMenu">\n'
         '<summary class="nav-menu-toggle"><span class="nav-menu-icon" aria-hidden="true">'
         "<span></span><span></span><span></span></span>"
         '<span class="nav-menu-label">Menu</span></summary>\n'
         '<div class="nav-menu-panel" id="navMenuPanel">\n'
-        + "".join(links)
+        + "".join(panel)
         + "\n</div>\n</details>\n"
         '<a class="lang-switch" href="%s" hreflang="fa" lang="fa" '
         'aria-label="فا — نسخهٔ فارسی" title="فارسی">فا</a>\n'
+        '<a class="hv-nav-cta" href="/en/contact.html#form">Start a conversation</a>\n'
         "</div>\n</nav>" % fa_path
     )
 
@@ -284,6 +340,18 @@ def build_page(source, out, fa_path, en_path):
     main_close = src.find("</main>")
     tail = rewrite(src[main_close + len("</main>") : src.find("</body>")])
 
+    # Inner pages carry the hv2 footer in English: strip any legacy footer
+    # from block/tail and inject the shared English footer. The home block
+    # already carries its own hv2 footer (ft-main) and is left untouched.
+    if "ft-main" not in block:
+        block = re.sub(
+            r'<footer class="site-footer">.*?</footer>', "", block, count=1, flags=re.S
+        )
+        tail = re.sub(
+            r'<footer class="site-footer">.*?</footer>', "", tail, count=1, flags=re.S
+        )
+        block += EN_FOOTER
+
     nav = build_nav(en_path, fa_path)
     # Carry every real icon link (favicon.ico / favicon.svg / apple-touch-icon).
     # These used to be a single inline data: SVG; the files are served now so
@@ -323,7 +391,7 @@ def build_page(source, out, fa_path, en_path):
         )
     jsonld = "\n".join(
         '<script type="application/ld+json">\n%s\n</script>'
-        % json.dumps(b, ensure_ascii=False, separators=(",", ":"))
+        % json.dumps(b, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         for b in blocks
     )
 
@@ -333,7 +401,7 @@ def build_page(source, out, fa_path, en_path):
 <meta charset="utf-8"/>
 <link href="/assets/fonts/vazirmatn-latin.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>{preload}
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
-<meta content="#090909" name="theme-color"/>
+<meta content="#060a11" name="theme-color"/>
 <link href="/site.webmanifest" rel="manifest"/>
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
@@ -362,7 +430,7 @@ def build_page(source, out, fa_path, en_path):
 {jsonld}
 {styles}
 </head>
-<body><a class="skip-link" href="#main">Skip to main content</a>
+<body{body_class}><a class="skip-link" href="#main">Skip to main content</a>
 <header>
 {nav}
 </header>
@@ -378,6 +446,7 @@ def build_page(source, out, fa_path, en_path):
         ),
         desc=htmllib.escape(htmllib.unescape(desc), quote=False).replace('"', "&quot;"),
         preload=("\n" + PRELOAD[out]) if out in PRELOAD else "",
+        body_class=' class="hv2"',
         en_url=en_url,
         fa_url=fa_url,
         robots=(
@@ -385,7 +454,7 @@ def build_page(source, out, fa_path, en_path):
             if out in NOINDEX
             else "index, follow, max-image-preview:large"
         ),
-        og_type=og_type,
+        og_type=htmllib.escape(og_type, quote=True),
         icon=icon,
         sheets=sheets,
         jsonld=jsonld,
@@ -406,6 +475,8 @@ def main():
     args = ap.parse_args()
     stale = []
     for rel, text in build().items():
+        if 'href="assets/' in text or 'src="assets/' in text:
+            raise SystemExit("relative asset URL leaked into " + rel)
         path = os.path.join(ROOT, rel.replace("/", os.sep))
         current = read(rel) if os.path.exists(path) else None
         if args.check:

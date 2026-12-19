@@ -37,7 +37,9 @@ def ld_blocks(text):
     ]
 
 
-pages = [f for f in sorted(os.listdir(S)) if f.endswith(".html")]
+pages = [
+    f for f in sorted(os.listdir(S)) if f.endswith(".html") and f != "projects.html"
+]  # projects.html = redirect stub to works.html
 for name in pages:
     t = read(name)
     check(h1_ok(t), "%s: exactly one h1 (%d total)" % (name, t.count("<h1")))
@@ -58,8 +60,8 @@ for name in pages:
             fails.append("%s: JSON-LD invalid: %s" % (name, e))
     print("PASS %s: JSON-LD parsed" % name)
 
-pr = read("projects.html")
-pr_en = read_en("projects.html")
+pr = read("works.html")
+pr_en = read_en("works.html")
 check(pr.count("پنج‌ایجنتی") == 0, "projects: no پنج‌ایجنتی")
 check("۲ پلتفرم" not in pr, "projects: no ۲ پلتفرم")
 check("لینک‌های قابل بررسی" not in pr, "projects: no checkable-links claim (fa)")
@@ -69,14 +71,14 @@ check(pr.count("۵ ایجنتی") == 0, "projects: no ۵ ایجنتی jargon")
 check("ربات‌های کمکی" in pr, "projects: plain-language assistants (fa)")
 check("software assistants" in pr_en, "projects: plain-language assistants (en)")
 check(
-    pr.count('href="/demos/karabi/"') == 1
-    and pr_en.count('href="/demos/karabi/"') == 1,
-    "projects: Karabi demo linked once per language",
+    pr.count('href="/demos/karabi/"') == 0
+    and pr_en.count('href="/demos/karabi/"') == 0,
+    "projects: no Karabi demo (live site linked)",
 )
 check(
-    pr.count('href="/demos/ravanyar/"') == 1
-    and pr_en.count('href="/demos/ravanyar/"') == 1,
-    "projects: Ravan Yar demo linked once per language",
+    pr.count('href="/demos/ravanyar/"') == 0
+    and pr_en.count('href="/demos/ravanyar/"') == 0,
+    "projects: no Ravan Yar demo (live site linked)",
 )
 
 ix = read("index.html")
@@ -90,8 +92,11 @@ check(
     "Products and systems built: MATEN · Ravan Yar · Karabi" in ix_en,
     "index: products named (en)",
 )
-check("آمادهٔ انتشار" in ix, "index: Ravan Yar release-ready (fa)")
-check("ready for release" in ix_en, "index: Ravan Yar release-ready (en)")
+check("نسخهٔ منتشرشده در ravanyarnetwork.com" in ix, "index: Ravan Yar published (fa)")
+check(
+    "published website is live at ravanyarnetwork.com" in ix_en,
+    "index: Ravan Yar published (en)",
+)
 check("در حال توسعه" not in ix, "index: old in-development chip gone (fa)")
 check("in development" not in ix_en, "index: old in-development chip gone (en)")
 
@@ -138,36 +143,36 @@ check(
     "projects: no rate-limit claim",
 )
 check(
-    pr.count("نسخهٔ ۲٫۰ آمادهٔ انتشار است") == 1,
-    "projects: Ravan Yar 2.0 release-ready (fa)",
+    pr.count("نسخهٔ ۲٫۰ منتشر شده است") == 2,
+    "projects: Ravan Yar 2.0 published (fa)",
 )
 check(
-    pr_en.count("Version 2.0 is ready for release") == 1,
-    "projects: Ravan Yar 2.0 release-ready (en)",
+    pr_en.count("Version 2.0 has been published") == 2,
+    "projects: Ravan Yar 2.0 published (en)",
 )
 check(
-    pr.count("نسخهٔ عمومی هنوز منتشر نشده") == 1,
-    "projects: public build not released (fa)",
+    pr.count("هنوز منتشر نشده") == 0,
+    "projects: Ravan Yar public build published (fa)",
 )
 check(
-    pr_en.count("public build has not been published yet") == 1,
-    "projects: public build not released (en)",
+    pr_en.count("not been published") == 0 and pr_en.count("not out yet") == 0,
+    "projects: Ravan Yar public build published (en)",
 )
 check(
-    "مشاهده دمو (داده نمونه)" in pr and "دمو با دادهٔ نمونه" in pr,
-    "projects: demos labelled sample data (fa)",
+    "https://sabzevartamir.ir" in pr and "https://ravanyarnetwork.com" in pr,
+    "projects: live sites linked (fa)",
 )
 check(
-    "Open the demo (sample data)" in pr_en and "demo with sample data" in pr_en,
-    "projects: demos labelled sample data (en)",
+    "https://sabzevartamir.ir" in pr_en and "https://ravanyarnetwork.com" in pr_en,
+    "projects: live sites linked (en)",
 )
 check(
-    rfa.count("نسخهٔ عمومی هنوز منتشر نشده") == 6,
-    "resume fa: public build not released x6",
+    "هنوز منتشر نشده" not in rfa and "آمادهٔ انتشار" not in rfa,
+    "resume fa: Ravan Yar published wording synced",
 )
 check(
-    ren.count("ready for release") == 6,
-    "resume en: public build not released x6",
+    "ready for release" not in ren and "not been published" not in ren,
+    "resume en: Ravan Yar published wording synced",
 )
 check("روان‌یار — بهبود دسترسی" in rfa, "resume fa: Ravan Yar named")
 check("Ravan Yar — improving" in ren, "resume en: Ravan Yar named")
@@ -213,7 +218,7 @@ check(
 # --- audit 2026-11-15: one response-time sentence, real links on home evidence
 REPLY_FA = "پاسخ در اولین فرصت کاری — تلگرام سریع‌ترین مسیر است."
 REPLY_EN = "A reply at the first working opportunity — Telegram is the fastest route."
-for name in ("about.html", "services.html", "projects.html"):
+for name in ("about.html", "services.html", "works.html"):
     body = read(name)
     check(body.count(REPLY_FA) == 1, "%s: unified reply line (fa)" % name)
     check(read_en(name).count(REPLY_EN) == 1, "%s: unified reply line (en)" % name)
@@ -259,8 +264,8 @@ for _dir, _dirs, _files in os.walk(S):
 check(not _offenders, "no link to a dead publisher (got %s)" % (_offenders,))
 
 check('href="https://poolaki.app"' in ix, "index: Poolaki evidence linked")
-check('href="/demos/karabi/"' in ix, "index: Karabi demo linked")
-check('href="/demos/ravanyar/"' in ix, "index: Ravan Yar demo linked")
+check('href="https://sabzevartamir.ir"' in ix, "index: Karabi live site linked")
+check('href="https://ravanyarnetwork.com"' in ix, "index: Ravan Yar live site linked")
 check(".evi-label a{" in read("assets/style.css"), "style: evidence links styled")
 
 # --- audit 2026-11-22: internal home links point at / (canonical), not /index.html
@@ -314,11 +319,11 @@ check(
     "works: page title present (en)",
 )
 check(
-    wk.count('href="works.html"') == 1 and wk.count('href="/works.html"') == 1,
+    wk.count('href="works.html"') == 3 and wk.count('href="/works.html"') == 2,
     "works: nav + footer self links",
 )
 check('href="https://ensafnews.com/647785/"' in wk, "works: Ensaf article linked")
-check('href="/demos/ravanyar/"' in wk, "works: Ravan Yar demo linked")
+check('href="https://ravanyarnetwork.com"' in wk, "works: Ravan Yar live site linked")
 check('href="https://sabzevartamir.ir"' in wk, "works: Karabi live site linked (fa)")
 check('href="https://sabzevartamir.ir"' in wk_en, "works: Karabi live site linked (en)")
 check('href="https://nasibagol.ir"' in wk, "works: Nasibeh Gol live site linked (fa)")
@@ -335,10 +340,10 @@ check(
     and "/assets/shots/nasibagol-1280.webp" in wk_en,
     "works: live-site screenshots present (en)",
 )
-check("نسخهٔ ۲٫۰ آمادهٔ انتشار است" in wk, "works: Ravan Yar 2.0 status (fa)")
-check("version 2.0 is ready for release" in wk_en, "works: Ravan Yar 2.0 status (en)")
-check("۴۳ اثر" in wk, "works: archive count reference (fa)")
-check("43 works" in wk_en, "works: archive count reference (en)")
+check("نسخهٔ ۲٫۰ منتشر شده است" in wk, "works: Ravan Yar 2.0 status (fa)")
+check("Version 2.0 has been published" in wk_en, "works: Ravan Yar 2.0 status (en)")
+check("۴۰ اثر" in wk, "works: archive count reference (fa)")
+check("40 works" in wk_en, "works: archive count reference (en)")
 check(
     "آنچه مدرک ندارد، اینجا نیست" not in wk,
     "works: absolute no-evidence claim removed (fa)",
@@ -348,12 +353,11 @@ check(
     "works: absolute no-evidence claim removed (en)",
 )
 check(
-    "هر مدخل یا لینک عمومی دارد یا در صفحهٔ پروژه‌ها و آرشیو رزومه به آن ارجاع شده است"
-    in wk,
+    "هر مدخل یا لینک عمومی دارد یا در آرشیو رزومه به آن ارجاع شده است" in wk,
     "works: inclusion rule matches note (fa)",
 )
 check(
-    "each entry either carries a public link or is referenced on the projects page"
+    "each entry either carries a public link or is referenced in the resume archive"
     in wk_en,
     "works: inclusion rule matches note (en)",
 )
@@ -392,6 +396,8 @@ for name in pages:
 for name in sorted(os.listdir(os.path.join(S, "en"))):
     if not name.endswith(".html"):
         continue
+    if name == "projects.html":  # redirect stub
+        continue
     t = read("en/" + name)
     nav = re.search(r'<div class="nav-menu-panel"[^>]*>(.*?)</div>', t, re.S)
     check(
@@ -402,14 +408,14 @@ for name in sorted(os.listdir(os.path.join(S, "en"))):
 ga = read("gallery.html")
 check("noindex" not in ga, "gallery: indexable")
 check(
-    ga.count('href="gallery.html"') == 1 and ga.count('href="/gallery.html"') == 1,
+    ga.count('href="gallery.html"') == 1
+    and ga.count('href="/gallery.html" aria-current="page"') == 2,
     "gallery: nav + footer self links",
 )
 check("data-gallery" in ga, "gallery: grid container present")
 for _n in (
     "index.html",
     "about.html",
-    "projects.html",
     "works.html",
     "services.html",
     "magazine.html",
@@ -422,7 +428,7 @@ check("Disallow: /demos/" in rb, "robots: demos disallowed")
 
 sm = read("sitemap.xml")
 urls = re.findall(r"<loc>([^<]+)</loc>", sm)
-check(len(urls) == 24, "sitemap: 24 urls (got %d)" % len(urls))
+check(len(urls) == 22, "sitemap: 22 urls (got %d)" % len(urls))
 check(any(u.endswith("/gallery.html") for u in urls), "sitemap: gallery listed")
 # 93f7655 turned shop into a noindex coming-soon preview and dropped it here.
 check(
@@ -452,7 +458,7 @@ check(
     "sitemap: ensaf essay listed",
 )
 lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", sm)
-check(len(lastmods) == 24, "sitemap: 24 lastmod values (got %d)" % len(lastmods))
+check(len(lastmods) == 22, "sitemap: 22 lastmod values (got %d)" % len(lastmods))
 check(
     all(len(d) == 10 and d[4] == "-" for d in lastmods),
     "sitemap: lastmod is ISO date",
@@ -478,7 +484,6 @@ check(
         "https://sadeghvahidi.ir/en/gallery.html",
         "https://sadeghvahidi.ir/en/lead-harvest.html",
         "https://sadeghvahidi.ir/en/magazine.html",
-        "https://sadeghvahidi.ir/en/projects.html",
         "https://sadeghvahidi.ir/en/services.html",
         "https://sadeghvahidi.ir/en/works.html",
         "https://sadeghvahidi.ir/gallery.html",
@@ -486,7 +491,6 @@ check(
         "https://sadeghvahidi.ir/magazine.html",
         "https://sadeghvahidi.ir/magazine/agency-mongol-narrative.html",
         "https://sadeghvahidi.ir/magazine/content-system-customers.html",
-        "https://sadeghvahidi.ir/projects.html",
         "https://sadeghvahidi.ir/resume.html",
         "https://sadeghvahidi.ir/resume/en/",
         "https://sadeghvahidi.ir/resume/fa/",
@@ -560,7 +564,7 @@ _spec.loader.exec_module(_builder)
 
 _generated = _builder.build()
 check(
-    len(_generated) == 10, "en: ten English pages generated (got %d)" % len(_generated)
+    len(_generated) == 9, "en: nine English pages generated (got %d)" % len(_generated)
 )
 for _rel, _html in sorted(_generated.items()):
     _disk = read(_rel)
@@ -832,13 +836,13 @@ if os.path.exists(ENS):
     check(".article .note{" in read("assets/style.css"), "style: article note styled")
     # the shared chrome must be absolute and complete on a nested page
     check(
-        ens.count('href="/works.html"') == 2,
-        "ensaf essay: works link in menu + footer",
+        ens.count('href="/works.html"') == 3,
+        "ensaf essay: works link in desktop nav + menu + footer",
     )
     check(
         ens.count('href="gallery.html"') == 0
-        and ens.count('href="/gallery.html"') == 2,
-        "ensaf essay: gallery link absolute (menu + footer)",
+        and ens.count('href="/gallery.html"') == 3,
+        "ensaf essay: gallery link absolute (nav + menu + footer)",
     )
     check(
         ens.count('href="http://sadeghvahidi.ir') == 0,
@@ -974,11 +978,11 @@ check("5047-0610" not in pay and "IR160610" not in pay, "ravanyar: no card/IBAN"
 ct = read("contact.html")
 ab = read("about.html")
 check(
-    "چهار نمونهٔ منتخب برای تنوع حوزه" in ix,
+    "سه سایت منتشرشده در صدر فهرست" in ix,
     "index: selection criteria note (fa)",
 )
 check(
-    "Four selected pieces for range of field" in ix_en,
+    "Three published client sites lead the list" in ix_en,
     "index: selection criteria note (en)",
 )
 check("سبزوار (کرابی)" in ix, "index: Karabi tied to Sabzevar (fa)")
@@ -1033,8 +1037,8 @@ check(
     "projects: direct Ronix article link",
 )
 check(
-    pr.count("poolaki.app/blog/") == 2 and pr_en.count("poolaki.app/blog/") == 2,
-    "projects: two direct Poolaki article links per language",
+    pr.count("poolaki.app/blog/") == 5 and pr_en.count("poolaki.app/blog/") == 5,
+    "projects: five direct Poolaki article links per language (2 evidence + 3 complete list)",
 )
 check(
     "۳ تا ۶ ماه، یا همراهی ماهانه" in sv,
@@ -1171,8 +1175,8 @@ check("throughout Oct 2025 — Sep 2026" in ren, "resume en: Poolaki period boun
 check(
     "مؤسس و مدیرعامل" not in rfa and "CEO" not in ren, "resumes: founder role unified"
 )
-check("چهار پروژهٔ منتخب" in rfa, "resume fa: four selected projects")
-check("Four <em>selected</em> projects" in ren, "resume en: four selected projects")
+check("پروژه‌های شاخص" in rfa, "resume fa: featured projects heading")
+check("Selected <em>projects</em>" in ren, "resume en: selected projects heading")
 check(
     "چهار حوزهٔ تمرکز، دسته‌بندی اصلی کار" in rfa,
     "resume fa: focus areas vs capabilities",

@@ -4,9 +4,9 @@
   max-width: 1200px;
   margin: 6.5rem auto 0;
   padding: 1rem 1.4rem;
-  border: 1px solid var(--gold-border, rgba(200, 164, 74, .35));
+  border: 1px solid var(--gold-border, rgba(0, 151, 255, .35));
   border-radius: var(--r-sm, 5px);
-  background: rgba(200, 164, 74, .08);
+  background: rgba(0, 151, 255, .08);
   color: var(--off-white, #edeae4);
   font-size: .92rem;
   line-height: 1.9;
@@ -50,7 +50,7 @@
   margin-top: 1.2rem;
   padding: .7rem 1rem;
   border-inline-start: 2px solid var(--gold);
-  background: rgba(200, 164, 74, .07);
+  background: rgba(0, 151, 255, .07);
   color: var(--pale, #ccc);
   font-size: .85rem;
 }
@@ -76,7 +76,7 @@
 .shop-badge {
   align-self: flex-start;
   padding: .18rem .6rem;
-  border: 1px solid rgba(200, 164, 74, .35);
+  border: 1px solid rgba(0, 151, 255, .35);
   border-radius: 100px;
   color: var(--gold);
   font-size:0.75rem;
@@ -101,7 +101,7 @@ html[lang="fa"] .shop-badge {
   padding-top: .9rem;
   border-top: 1px solid rgba(255, 255, 255, .07);
   font-size: 1.05rem;
-  color: var(--gold-light, #e4c06a);
+  color: var(--gold-light, #66c2ff);
 }
 
 .shop-price-value {
@@ -150,7 +150,7 @@ html[lang="fa"] .shop-badge {
 .shop-dialog {
   width: min(560px, calc(100vw - 2rem));
   padding: 1.8rem;
-  border: 1px solid rgba(200, 164, 74, .35);
+  border: 1px solid rgba(0, 151, 255, .35);
   border-radius: var(--r, 10px);
   background: #111;
   color: var(--off-white, #edeae4);
@@ -175,7 +175,7 @@ html[lang="fa"] .shop-badge {
 
 .shop-dialog-price {
   margin: 0 0 1.2rem;
-  color: var(--gold-light, #e4c06a);
+  color: var(--gold-light, #66c2ff);
   font-size: 1.05rem;
 }
 
@@ -247,7 +247,7 @@ html[lang="fa"] .shop-badge {
 .shop-tariff thead th {
   color: var(--gold);
   font-weight: 400;
-  font-size: .78rem;
+  font-size: .8125rem;
   letter-spacing: .08em;
 }
 

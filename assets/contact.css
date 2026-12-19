@@ -64,7 +64,7 @@ html[lang="en"] .contact-links .clink{text-align:left}
 }
 .contact-form-inner .cf-field input:hover,
 .contact-form-inner .cf-field select:hover,
-.contact-form-inner .cf-field textarea:hover{border-color:rgba(200,164,74,.4)}
+.contact-form-inner .cf-field textarea:hover{border-color:rgba(0,151,255,.4)}
 .contact-form-inner .cf-field textarea{
   min-height:10rem;
   line-height:1.9;
@@ -73,7 +73,7 @@ html[lang="en"] .contact-links .clink{text-align:left}
 .contact-form-inner .cf-field select{
   appearance:none;
   padding-inline-end:2.6rem;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c8a44a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%230097ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:left 1rem center;
   background-size:12px 8px;
@@ -83,7 +83,7 @@ html[lang="en"] .contact-links .clink{text-align:left}
   margin-top:1.5rem;
   padding-top:1.25rem;
   border-top:1px solid rgba(255,255,255,.07);
-  font-size:.78rem;
+  font-size:.8125rem;
   line-height:1.9;
   color:var(--muted);
   text-align:start;
@@ -101,29 +101,61 @@ html[lang="en"] .contact-links .clink{text-align:left}
 }
 .contact-form-inner .cf-msg{margin-top:.8rem;text-align:start}
 .contact-form-inner .cf-fallback{margin-top:.8rem;font-size:.85rem;line-height:1.9;text-align:start}
+.contact-form-inner .cf-fallback a{color:var(--blue,#0097ff);text-underline-offset:3px}
 .contact-form-inner .cf-noscript{margin-top:.8rem;font-size:.85rem;line-height:1.9;color:var(--muted);text-align:start}
 
 /* WP6: consent checkbox — scoped override so the shared field rules don't stretch it */
-.contact-form-inner .cf-consent{display:flex;align-items:center;gap:.65rem}
+.contact-form-inner .cf-consent{display:flex;flex-direction:row;align-items:center;gap:.65rem}
 .contact-form-inner .cf-consent input[type="checkbox"]{
-  appearance:auto;
-  width:24px;
-  height:24px;
-  min-height:0;
+  appearance:none;
+  -webkit-appearance:none;
+  position:relative;
+  width:44px;
+  height:44px;
+  min-height:44px;
   margin:0;
   padding:0;
   flex:0 0 auto;
+  cursor:pointer;
   accent-color:var(--gold);
   background:transparent;
   border:0;
-  border-radius:0;
+  border-radius:8px;
+}
+.contact-form-inner .cf-consent input[type="checkbox"]::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1.5px solid rgba(0,151,255,.45);
+  border-radius:6px;
+  background:rgba(255,255,255,.03);
+  transition:background .15s,border-color .15s;
+}
+.contact-form-inner .cf-consent input[type="checkbox"]:checked::before{
+  background:var(--blue-deep,#0072c6);
+  border-color:var(--blue-deep,#0072c6);
+}
+.contact-form-inner .cf-consent input[type="checkbox"]::after{
+  content:"";
+  position:absolute;
+  left:19px;
+  top:14px;
+  width:7px;
+  height:13px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg) scale(0);
+  transition:transform .15s;
+}
+.contact-form-inner .cf-consent input[type="checkbox"]:checked::after{
+  transform:rotate(45deg) scale(1);
 }
 .contact-form-inner .cf-consent label{
   margin:0;
   display:flex;
   align-items:center;
   min-height:44px;
-  font-size:.8rem;
+  font-size:.8125rem;
   line-height:1.9;
   color:var(--muted);
   cursor:pointer;

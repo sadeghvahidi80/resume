@@ -26,8 +26,8 @@ def check(cond, label):
 
 ix = read("index.html")
 ix_en = read_en("index.html")
-pr = read("projects.html")
-pr_en = read_en("projects.html")
+pr = read("works.html")
+pr_en = read_en("works.html")
 sv = read("services.html")
 sv_en = read_en("services.html")
 ab = read("about.html")
@@ -43,9 +43,9 @@ check(
     ix_en.count("Selected <em>projects</em>") == 1,
     "home: selected projects label EN",
 )
-check(ix.count("چهار نمونهٔ منتخب برای تنوع حوزه") == 1, "home: selection note FA")
+check(ix.count("سه سایت منتشرشده در صدر فهرست") == 1, "home: selection note FA")
 check(
-    ix_en.count("Four selected pieces for range of field") == 1,
+    ix_en.count("Three published client sites lead the list") == 1,
     "home: selection note EN",
 )
 check(
@@ -103,8 +103,8 @@ check(
     "project 2: direct Ronix article",
 )
 check(
-    pr.count("poolaki.app/blog/") == 2 and pr_en.count("poolaki.app/blog/") == 2,
-    "project 2: two direct Poolaki articles per language",
+    pr.count("poolaki.app/blog/") == 5 and pr_en.count("poolaki.app/blog/") == 5,
+    "project 2: five direct Poolaki articles per language (2 evidence + 3 complete list)",
 )
 
 print("\n### services")
@@ -123,8 +123,7 @@ check(
     "services: panel renamed",
 )
 check(
-    "داشبورد مدیریت و پیگیری توسعه" in sv
-    and "development tracking dashboard" in sv_en,
+    "داشبورد مدیریت و پیگیری توسعه" in sv and "development tracking dashboard" in sv_en,
     "services: new panel label",
 )
 check("پژوهش ثانویه، تحلیل رقبا، تحلیل مشتری" in sv, "services: research methods FA")
@@ -140,8 +139,7 @@ check(
 
 print("\n### about")
 check(
-    "مسیر حرفه‌ای <em>منتخب</em>" in ab
-    and "Selected <em>career path</em>" in ab_en,
+    "مسیر حرفه‌ای <em>منتخب</em>" in ab and "Selected <em>career path</em>" in ab_en,
     "about: career heading",
 )
 check(
@@ -181,8 +179,8 @@ check("throughout Oct 2025 — Sep 2026" in ren, "resume EN: Poolaki period")
 check("مؤسس و مدیرعامل" not in rfa, "resume FA: no founder/CEO")
 check("مؤسس و مدیرعامل" not in ab, "about: no founder/CEO (2)")
 check("CEO" not in ren, "resume EN: no CEO")
-check(rfa.count("چهار پروژهٔ منتخب") >= 1, "resume FA: selected projects heading")
-check("Four <em>selected</em> projects" in ren, "resume EN: selected projects heading")
+check(rfa.count("پروژه‌های شاخص") >= 1, "resume FA: selected projects heading")
+check("Selected <em>projects</em>" in ren, "resume EN: selected projects heading")
 check("چهار حوزهٔ تمرکز، دسته‌بندی اصلی کار" in rfa, "resume FA: focus vs capabilities")
 check(
     "The four focus areas are the main categories" in ren,
