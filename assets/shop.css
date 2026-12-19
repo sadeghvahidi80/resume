@@ -304,3 +304,9 @@ html[lang="fa"] .shop-tariff thead th {
     transition: none;
   }
 }
+
+/* tariff caption full width on mobile (2026-12-19): the stacked table kept
+   the caption at first-column width, breaking its text word by word */
+@media(max-width:768px){
+  .shop-tariff caption{display:block;width:100%;font-size:.8125rem;margin-bottom:.8rem}
+}
