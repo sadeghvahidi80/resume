@@ -1273,3 +1273,8 @@ html[lang="fa"] .hv2 .hv-ticker{direction:rtl}
 
 /* ---------- no-media hero fallback (2026-12-19): text-only inner heroes span full width ---------- */
 .hv2 :is(#hero,#en-hero,#shop-hero,#en-shop-hero):not(:has(.hv-hero-media)):not(:has(.hv-inner-media)){grid-template-columns:minmax(0,1fr)}
+
+/* ---------- ticker rail restored (2026-12-19, owner request): moving marquee ---------- */
+.hv2 .hv-ticker{direction:ltr;overflow:hidden}
+.hv2 .hv-ticker-track{animation:hv-marquee 30s linear infinite;width:max-content;flex-wrap:nowrap}
+.hv2 .hv-ticker-btn{display:inline-block}
