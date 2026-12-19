@@ -1278,3 +1278,8 @@ html[lang="fa"] .hv2 .hv-ticker{direction:rtl}
 .hv2 .hv-ticker{direction:ltr;overflow:hidden}
 .hv2 .hv-ticker-track{animation:hv-marquee 30s linear infinite;width:max-content;flex-wrap:nowrap}
 .hv2 .hv-ticker-btn{display:inline-block}
+
+/* ---------- live location clock + date beside the label (2026-12-19) ---------- */
+.hv2 .hv-hero-top{justify-content:flex-start;flex-wrap:wrap;gap:.35rem 1rem}
+.hv2 .hv-date{font-size:.8125rem;color:var(--paper-3)}
+.hv2 .hv-meta-sep{color:var(--blue);font-size:.8125rem}

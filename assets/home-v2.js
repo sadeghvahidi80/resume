@@ -317,3 +317,29 @@
     answer(question);
   });
 })();
+
+/* live location clock + date beside the hero label (2026-12-19):
+   FA = Asia/Tehran + Jalali date (fa-IR), EN = Europe/London + Gregorian (en-GB) */
+(function () {
+  var clock = document.querySelector(".hv-clock");
+  var dateEl = document.querySelector(".hv-date");
+  if (!clock) return;
+  var en = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var tz = en ? "Europe/London" : "Asia/Tehran";
+  var locale = en ? "en-GB" : "fa-IR";
+  var timeFmt = new Intl.DateTimeFormat(locale, {
+    timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+  });
+  var dateFmt = new Intl.DateTimeFormat(locale, {
+    timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+  function tick() {
+    var now = new Date();
+    try {
+      clock.textContent = timeFmt.format(now);
+      if (dateEl) dateEl.textContent = dateFmt.format(now);
+    } catch (e) { /* keep placeholders */ }
+  }
+  tick();
+  window.setInterval(tick, 1000);
+})();
