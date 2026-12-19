@@ -151,7 +151,7 @@ EN_FOOTER = """
 <div class="ft-main">
 <div class="ft-brand">
 <a class="ft-wordmark" href="/en/">Sadegh Vahidi</a>
-<a class="ft-mail" href="mailto:contact@sadeghvahidi.ir">contact@sadeghvahidi.ir</a>
+<a class="ft-mail" href="mailto:contact@sadeghvahidi.ir">contact@sadeghvahidi.ir</a><a class="ft-phone" href="tel:+989153753859">09153753859</a><a class="ft-phone" href="tel:+989333769859">09333769859</a><nav class="ft-socials" aria-label="Social links"><a href="https://www.linkedin.com/in/sadegh-vahidi-88a738150/" target="_blank" rel="noopener">LinkedIn</a><a href="https://t.me/SadeghVahidi" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/m.sadegh.vahidi" target="_blank" rel="noopener">Instagram</a></nav><a class="btn-primary ft-cta" href="/en/contact.html#form">Start a conversation</a>
 </div>
 <p class="ft-line">Digital project manager and operational systems designer. Tehran, Iran.</p>
 <nav class="ft-cols" aria-label="Footer links">
@@ -160,7 +160,7 @@ EN_FOOTER = """
 <a href="/en/">Home</a>
 <a href="/en/about.html">About</a>
 
-<a href="/en/works.html">Works</a>
+<a href="/en/works.html">Works</a><a href="/en/contact.html">Contact</a>
 </div>
 <div class="ft-col">
 <h2 class="ft-col-h">More</h2>

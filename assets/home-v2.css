@@ -1261,3 +1261,15 @@ html[lang="fa"] .hv2 .hv-ticker{direction:rtl}
 .hv2 .ft-signature img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#f3ecdb}
 
 @media(max-width:640px){.hv2 .ft-signature img{width:118px;height:118px}}
+
+/* ---------- footer completeness (2026-12-19): phones, socials, contact CTA ---------- */
+.hv2 .ft-brand .ft-mail{display:inline-flex;align-items:center;min-height:44px}
+.hv2 .ft-phone{display:inline-flex;align-items:center;min-height:44px;color:var(--paper-2);text-decoration:none;font-size:.9rem}
+.hv2 .ft-phone:hover{color:var(--blue)}
+.hv2 .ft-socials{position:static;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.2rem}
+.hv2 .ft-socials a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper-3);text-decoration:none;font-size:.8125rem}
+.hv2 .ft-socials a:hover{color:var(--blue)}
+.hv2 .ft-cta{margin-top:.9rem;align-self:flex-start}
+
+/* ---------- no-media hero fallback (2026-12-19): text-only inner heroes span full width ---------- */
+.hv2 :is(#hero,#en-hero,#shop-hero,#en-shop-hero):not(:has(.hv-hero-media)):not(:has(.hv-inner-media)){grid-template-columns:minmax(0,1fr)}

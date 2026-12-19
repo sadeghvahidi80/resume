@@ -1466,3 +1466,5 @@ a.skip-link:focus{top:1rem;width:max-content;max-width:calc(100% - 2rem)}
 .ft-seal{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;padding:1.2rem 1rem;text-align:center}
 .ft-seal img{width:96px;height:auto}
 .ft-seal-cap{display:flex;flex-direction:column;gap:.2rem;font-size:.8125rem}
+
+.ft-cta-row{display:flex;justify-content:center;padding:1rem 1rem .2rem}

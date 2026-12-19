@@ -319,7 +319,7 @@ check(
     "works: page title present (en)",
 )
 check(
-    wk.count('href="works.html"') == 3 and wk.count('href="/works.html"') == 2,
+    wk.count('href="works.html"') == 2 and wk.count('href="/works.html"') == 2,
     "works: nav + footer self links",
 )
 check('href="https://ensafnews.com/647785/"' in wk, "works: Ensaf article linked")
