@@ -99,18 +99,6 @@
     });
   }
 
-  /* ---------- ticker pause control ---------- */
-  var tickerBtn = document.querySelector(".hv-ticker-btn");
-  var tickerTrack = document.querySelector(".hv-ticker-track");
-  if (tickerBtn && tickerTrack) {
-    var tickerFa = document.documentElement.lang !== "en";
-    tickerBtn.addEventListener("click", function () {
-      var paused = tickerTrack.classList.toggle("is-paused");
-      tickerBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-      tickerBtn.textContent = paused ? (tickerFa ? "ادامه" : "Play") : (tickerFa ? "توقف" : "Pause");
-    });
-  }
-
   /* ---------- site assistant ---------- */
   var root = document.getElementById("hvChat");
   if (!root) return;

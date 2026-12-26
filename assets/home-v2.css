@@ -1030,10 +1030,9 @@ html[dir="rtl"] .hv2 .hv-contact::before{content:"۰۶"}
   html:has(> body.hv2){scroll-behavior:smooth}
 }
 
-/* ---------- motion pass: living light, drift, ticker, drawn rules ---------- */
+/* ---------- motion pass: living light, drift, drawn rules ---------- */
 /* portrait breathe removed in review pass: scroll drift + pointer parallax only */
 @keyframes hv-wash{from{opacity:.82}to{opacity:1}}
-@keyframes hv-marquee{to{transform:translateX(-50%)}}
 @keyframes hv-line-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes hv-drift{to{transform:translateX(-50%) translateY(28px)}}
 
@@ -1046,19 +1045,6 @@ html[dir="rtl"] .hv2 .hv-contact::before{content:"۰۶"}
   }
 }
 
-/* keyword ticker between hero and first section */
-.hv2 .hv-ticker{
-  direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  overflow:hidden;background:var(--ink);
-  border-block:1px solid var(--line-soft);padding:.5rem 0 .5rem 1rem;
-}
-.hv2 .hv-ticker-track{
-  display:flex;align-items:center;gap:2.6rem;width:max-content;
-  animation:hv-marquee 30s linear infinite;
-}
-.hv2 .hv-ticker:hover .hv-ticker-track{animation-play-state:paused}
-.hv2 .hv-ticker-track span{white-space:nowrap;font-size:.86rem;color:var(--paper-3)}
-.hv2 .hv-ticker-track .hv-tick-sep{color:var(--blue);font-size:.8125rem}
 
 /* section hairlines draw themselves in as the section arrives */
 @supports (animation-timeline: view()){
@@ -1114,18 +1100,9 @@ html[dir="rtl"] .hv2 #problem .hv-display em{background-position:100% 96%}
   .hv2 .hv-card{transform-style:preserve-3d}
 }
 
-/* ---------- review fixes: focus coverage, ticker control, mobile hero ---------- */
+/* ---------- review fixes: focus coverage, mobile hero ---------- */
 .hv2 a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .hv2 .hv-contact a:focus-visible{outline-color:#fff}
-.hv2 .hv-ticker-btn{
-  margin-inline-end:1rem;min-height:44px;padding:.3rem .95rem;border-radius:999px;
-  border:1px solid var(--line);background:transparent;color:var(--paper-3);
-  font:inherit;font-size:.8125rem;cursor:pointer;white-space:nowrap;
-  transition:border-color .2s ease,color .2s ease;
-}
-.hv2 .hv-ticker-btn:hover{border-color:var(--blue);color:var(--blue)}
-.hv2 .hv-ticker-btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.hv2 .hv-ticker-track.is-paused{animation-play-state:paused}
 @media(max-width:640px){
   .hv2 .hv-hero-links .hv-link-cta:nth-child(3){display:none}
 }
@@ -1246,10 +1223,6 @@ body.hv2{
 .hv2 .hv-hero-media img{animation:none;translate:none}
 .hv2 .hv-card{transform:none!important}
 .hv2 .hv-chat-dot,.hv2 .hv-p-tags .hv-live-dot,.hv2 .hv-scroll-line{animation:none}
-.hv2 .hv-ticker-track{animation:none;width:auto;flex-wrap:wrap}
-.hv2 .hv-ticker{overflow:visible}
-.hv2 .hv-ticker-btn{display:none}
-.hv2 .hv-tick-sep{color:var(--paper-3)}
 .hv2 .hv-dot{box-shadow:none}
 .hv2 .hv-contact::before{display:none}
 .hv2 #nav{box-shadow:0 10px 30px rgba(0,0,0,.28)}
@@ -1264,7 +1237,6 @@ body.hv2{
 .hv2 .wrap[style*="text-align:center"],.hv2 .wrap[style*="text-align: center"]{text-align:start!important}
 .hv2 .contact-form-inner .sec-label{justify-content:flex-start}
 .hv2 .contact-form-inner .sec-title{text-align:start}
-html[lang="fa"] .hv2 .hv-ticker{direction:rtl}
 .hv2 .ft-signature{display:flex;justify-content:center;margin:0;padding:1.3rem 1rem .6rem}
 .hv2 .ft-signature img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#f3ecdb}
 
@@ -1282,12 +1254,33 @@ html[lang="fa"] .hv2 .hv-ticker{direction:rtl}
 /* ---------- no-media hero fallback (2026-12-19): text-only inner heroes span full width ---------- */
 .hv2 :is(#hero,#en-hero,#shop-hero,#en-shop-hero):not(:has(.hv-hero-media)):not(:has(.hv-inner-media)){grid-template-columns:minmax(0,1fr)}
 
-/* ---------- ticker rail restored (2026-12-19, owner request): moving marquee ---------- */
-.hv2 .hv-ticker{direction:ltr;overflow:hidden}
-.hv2 .hv-ticker-track{animation:hv-marquee 30s linear infinite;width:max-content;flex-wrap:nowrap}
-.hv2 .hv-ticker-btn{display:inline-block}
-
 /* ---------- live location clock + date beside the label (2026-12-19) ---------- */
 .hv2 .hv-hero-top{justify-content:flex-start;flex-wrap:wrap;gap:.35rem 1rem}
 .hv2 .hv-date{font-size:.8125rem;color:var(--paper-3)}
 .hv2 .hv-meta-sep{color:var(--blue);font-size:.8125rem}
+
+/* ---------- mobile polish (2026-12-26) ---------- */
+@media(max-width:768px){
+  /* compact icon-only assistant launcher (label stays for screen readers) */
+  .hv2 .hv-chat-launch{
+    width:48px;height:48px;min-height:48px;padding:0;gap:0;
+    justify-content:center;border-radius:50%;
+  }
+  .hv2 .hv-chat-launch > span:not(.hv-chat-dot){
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  }
+  /* inner-page hero: tighter vertical rhythm on small screens */
+  .hv2 :is(#hero,#en-hero,#shop-hero,#en-shop-hero):not(:has(.hv-hero-media)){
+    grid-template-rows:auto auto;
+    row-gap:1.4rem;
+    padding:6rem var(--pad) 1.75rem;
+  }
+  .hv2 :is(#hero,#en-hero,#shop-hero,#en-shop-hero):not(:has(.hv-hero-media)) + section{
+    padding-top:2.75rem;
+  }
+}
+@media(max-width:520px){
+  .hv2 .hv-hero-top{gap:.3rem .6rem}
+  .hv2 .hv-meta-sep{display:none}
+}

@@ -7,7 +7,7 @@
 /* Link card: icon + label (+ preserved legacy note) */
 .clink{min-width:0}
 .clink-text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
-.clink-label{line-height:1.45}
+.clink-label{line-height:1.45;direction:ltr;unicode-bidi:isolate}
 .clink-sub{font-size:0.75rem;font-weight:300;line-height:1.6;color:var(--muted)}
 
 /* CTA row mirrors the resume pair (primary + outlined secondary) */
